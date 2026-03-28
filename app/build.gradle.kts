@@ -40,6 +40,17 @@ android {
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")
         }
+
+        // 品牌配置（从 gradle.properties 读取，覆盖 commons 默认值）
+        resValue("string", "app_name", project.property("APP_NAME").toString())
+        resValue("string", "app_launcher_name", project.property("APP_LAUNCHER_NAME").toString())
+        resValue("string", "brand_support_email", project.property("SUPPORT_EMAIL").toString())
+        resValue("string", "brand_privacy_policy_url", project.property("PRIVACY_POLICY_URL").toString())
+        resValue("string", "brand_developer_store_url", project.property("DEVELOPER_STORE_URL").toString())
+        resValue("string", "brand_github_url", project.property("GITHUB_URL").toString())
+        resValue("string", "brand_reddit_url", project.property("REDDIT_URL").toString())
+        resValue("string", "brand_telegram_url", project.property("TELEGRAM_URL").toString())
+        resValue("string", "brand_website_url", project.property("WEBSITE_URL").toString())
     }
 
     signingConfigs {
@@ -70,6 +81,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
+            resValue("string", "app_launcher_name", project.property("APP_LAUNCHER_NAME").toString() + "_debug")
         }
         release {
             isMinifyEnabled = true
@@ -122,7 +134,7 @@ android {
         )
     }
 
-    namespace = project.property("APP_ID").toString()
+    namespace = "org.fossify.home"
 
     lint {
         checkReleaseBuilds = false
