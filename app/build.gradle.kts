@@ -10,6 +10,8 @@ plugins {
     alias(libs.plugins.detekt)
 }
 
+apply(plugin = "top.niunaijun.blackobfuscator")
+
 val keystorePropertiesFile: File = rootProject.file("keystore.properties")
 val keystoreProperties = Properties()
 if (keystorePropertiesFile.exists()) {
@@ -149,6 +151,24 @@ android {
             enableSplit = false
         }
     }
+}
+
+// BlackObfuscator DEX 控制流混淆配置
+the<top.niunaijun.blackobfuscator.BlackObfuscatorExtension>().apply {
+    // 仅 release 构建时启用
+    setEnabled(gradle.startParameter.taskNames.any { it.lowercase().contains("release") })
+    setDepth(1)
+    // xmlClassGuard 产出的映射，供本地插件回填原始/变更后的包名前缀
+    setMappingFile(file("xml-class-mapping.txt"))
+    // Kotlin object/companion 的静态初始化对 verifier 很敏感，dex 级变换默认跳过这些结构
+    setSkipStaticInitializer(true)
+    setSkipKotlinSynthetic(true)
+    setSkipKotlinSingletonLikeClasses(true)
+    setSkipInnerClasses(true)
+    setSkipAndroidComponents(false)
+    setSkipCallbackLikeClasses(true)
+    // 需要混淆的包前缀，最终是否进入 dex 控制流混淆还会经过 Kotlin 安全过滤
+    setObfClass("com.tessera.launcher")
 }
 
 detekt {
