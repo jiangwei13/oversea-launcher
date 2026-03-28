@@ -134,7 +134,7 @@ android {
         )
     }
 
-    namespace = "org.fossify.home"
+    namespace = "com.tessera.launcher"
 
     lint {
         checkReleaseBuilds = false
