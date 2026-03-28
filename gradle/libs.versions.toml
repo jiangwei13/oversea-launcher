@@ -25,8 +25,8 @@ androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 #Compose
 compose-detekt = { module = "io.nlopez.compose.rules:detekt", version.ref = "detektCompose" }
-#Fossify
-fossify-commons = { module = "org.fossify:commons", version.ref = "commons" }
+#Tessera
+fossify-commons = { module = "com.tessera:commons", version.ref = "commons" }
 [bundles]
 room = [
     "androidx-room-ktx",

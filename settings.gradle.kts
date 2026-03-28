@@ -23,6 +23,6 @@ dependencyResolutionManagement {
 include(":app")
 includeBuild("../fossify-commons") {
     dependencySubstitution {
-        substitute(module("org.fossify:commons")).using(project(":commons"))
+        substitute(module("com.tessera:commons")).using(project(":commons"))
     }
 }

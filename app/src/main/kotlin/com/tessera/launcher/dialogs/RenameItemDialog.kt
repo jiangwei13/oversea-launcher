@@ -2,8 +2,8 @@ package com.tessera.launcher.dialogs
 
 import android.app.Activity
 import android.app.AlertDialog
-import org.fossify.commons.extensions.*
-import org.fossify.commons.helpers.ensureBackgroundThread
+import com.tessera.commons.extensions.*
+import com.tessera.commons.helpers.ensureBackgroundThread
 import com.tessera.launcher.databinding.DialogRenameItemBinding
 import com.tessera.launcher.extensions.homeScreenGridItemsDB
 import com.tessera.launcher.models.HomeScreenGridItem
@@ -16,10 +16,10 @@ class RenameItemDialog(val activity: Activity, val item: HomeScreenGridItem, val
         binding.renameItemEdittext.setText(item.title)
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(org.fossify.commons.R.string.ok, null)
-            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
+            .setPositiveButton(com.tessera.commons.R.string.ok, null)
+            .setNegativeButton(com.tessera.commons.R.string.cancel, null)
             .apply {
-                activity.setupDialogStuff(view, this, org.fossify.commons.R.string.rename) { alertDialog ->
+                activity.setupDialogStuff(view, this, com.tessera.commons.R.string.rename) { alertDialog ->
                     alertDialog.showKeyboard(binding.renameItemEdittext)
                     alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                         val newTitle = binding.renameItemEdittext.value
@@ -30,11 +30,11 @@ class RenameItemDialog(val activity: Activity, val item: HomeScreenGridItem, val
                                     callback()
                                     alertDialog.dismiss()
                                 } else {
-                                    activity.toast(org.fossify.commons.R.string.unknown_error_occurred)
+                                    activity.toast(com.tessera.commons.R.string.unknown_error_occurred)
                                 }
                             }
                         } else {
-                            activity.toast(org.fossify.commons.R.string.value_cannot_be_empty)
+                            activity.toast(com.tessera.commons.R.string.value_cannot_be_empty)
                         }
                     }
                 }

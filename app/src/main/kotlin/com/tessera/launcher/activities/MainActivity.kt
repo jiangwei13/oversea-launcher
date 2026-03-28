@@ -43,24 +43,24 @@ import androidx.core.view.isVisible
 import androidx.core.view.iterator
 import androidx.viewbinding.ViewBinding
 import kotlinx.collections.immutable.toImmutableList
-import org.fossify.commons.extensions.appLaunched
-import org.fossify.commons.extensions.beVisible
-import org.fossify.commons.extensions.getContrastColor
-import org.fossify.commons.extensions.getPopupMenuTheme
-import org.fossify.commons.extensions.getProperBackgroundColor
-import org.fossify.commons.extensions.insetsController
-import org.fossify.commons.extensions.isPackageInstalled
-import org.fossify.commons.extensions.onGlobalLayout
-import org.fossify.commons.extensions.performHapticFeedback
-import org.fossify.commons.extensions.realScreenSize
-import org.fossify.commons.extensions.showErrorToast
-import org.fossify.commons.extensions.showKeyboard
-import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.viewBinding
-import org.fossify.commons.helpers.DARK_GREY
-import org.fossify.commons.helpers.ensureBackgroundThread
-import org.fossify.commons.helpers.isOreoMr1Plus
-import org.fossify.commons.helpers.isQPlus
+import com.tessera.commons.extensions.appLaunched
+import com.tessera.commons.extensions.beVisible
+import com.tessera.commons.extensions.getContrastColor
+import com.tessera.commons.extensions.getPopupMenuTheme
+import com.tessera.commons.extensions.getProperBackgroundColor
+import com.tessera.commons.extensions.insetsController
+import com.tessera.commons.extensions.isPackageInstalled
+import com.tessera.commons.extensions.onGlobalLayout
+import com.tessera.commons.extensions.performHapticFeedback
+import com.tessera.commons.extensions.realScreenSize
+import com.tessera.commons.extensions.showErrorToast
+import com.tessera.commons.extensions.showKeyboard
+import com.tessera.commons.extensions.toast
+import com.tessera.commons.extensions.viewBinding
+import com.tessera.commons.helpers.DARK_GREY
+import com.tessera.commons.helpers.ensureBackgroundThread
+import com.tessera.commons.helpers.isOreoMr1Plus
+import com.tessera.commons.helpers.isQPlus
 import com.tessera.launcher.BuildConfig
 import com.tessera.launcher.R
 import com.tessera.launcher.databinding.ActivityMainBinding
@@ -902,7 +902,7 @@ class MainActivity : SimpleActivity(), FlingListener {
                 startActivity(this)
             }
         } catch (_: ActivityNotFoundException) {
-            toast(org.fossify.commons.R.string.no_app_found)
+            toast(com.tessera.commons.R.string.no_app_found)
         } catch (e: Exception) {
             showErrorToast(e)
         }

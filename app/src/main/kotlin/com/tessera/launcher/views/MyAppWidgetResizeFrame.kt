@@ -49,7 +49,7 @@ class MyAppWidgetResizeFrame(context: Context, attrs: AttributeSet, defStyle: In
 
         resizeWidgetLinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
-            strokeWidth = context.resources.getDimension(org.fossify.commons.R.dimen.tiny_margin)
+            strokeWidth = context.resources.getDimension(com.tessera.commons.R.dimen.tiny_margin)
             style = Paint.Style.STROKE
         }
 

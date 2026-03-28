@@ -1,6 +1,6 @@
 package com.tessera.launcher.activities
 
-import org.fossify.commons.activities.BaseSimpleActivity
+import com.tessera.commons.activities.BaseSimpleActivity
 import com.tessera.launcher.R
 import com.tessera.launcher.helpers.REPOSITORY_NAME
 

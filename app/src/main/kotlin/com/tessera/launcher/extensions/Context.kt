@@ -12,8 +12,8 @@ import android.os.Build
 import android.os.Process
 import android.util.Size
 import androidx.annotation.RequiresApi
-import org.fossify.commons.helpers.isQPlus
-import org.fossify.commons.helpers.isSPlus
+import com.tessera.commons.helpers.isQPlus
+import com.tessera.commons.helpers.isSPlus
 import com.tessera.launcher.databases.AppsDatabase
 import com.tessera.launcher.helpers.Config
 import com.tessera.launcher.interfaces.AppLaunchersDao

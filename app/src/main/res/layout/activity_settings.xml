@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <org.fossify.commons.views.MyAppBarLayout
+    <com.tessera.commons.views.MyAppBarLayout
         android:id="@+id/settings_appbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -20,7 +20,7 @@
             app:title="@string/settings"
             app:titleTextAppearance="@style/AppTheme.ActionBar.TitleTextStyle" />
 
-    </org.fossify.commons.views.MyAppBarLayout>
+    </com.tessera.commons.views.MyAppBarLayout>
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/settings_nested_scrollview"
@@ -49,7 +49,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-                <org.fossify.commons.views.MyTextView
+                <com.tessera.commons.views.MyTextView
                     android:id="@+id/settings_color_customization_label"
                     style="@style/SettingsTextLabelStyle"
                     android:layout_width="wrap_content"
@@ -71,7 +71,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/general_settings" />
 
-            <org.fossify.commons.views.PurchaseThankYouItem
+            <com.tessera.commons.views.PurchaseThankYouItem
                 android:id="@+id/settings_purchase_thank_you_holder"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
@@ -83,7 +83,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyMaterialSwitch
+                <com.tessera.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_use_english"
                     style="@style/SettingsSwitchStyle"
                     android:layout_width="match_parent"
@@ -99,14 +99,14 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyTextView
+                <com.tessera.commons.views.MyTextView
                     android:id="@+id/settings_language_label"
                     style="@style/SettingsTextLabelStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/language" />
 
-                <org.fossify.commons.views.MyTextView
+                <com.tessera.commons.views.MyTextView
                     android:id="@+id/settings_language"
                     style="@style/SettingsTextValueStyle"
                     android:layout_width="wrap_content"
@@ -123,7 +123,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyTextView
+                <com.tessera.commons.views.MyTextView
                     android:id="@+id/settings_manage_hidden_icons"
                     style="@style/SettingsTextLabelStyle"
                     android:layout_width="wrap_content"
@@ -139,7 +139,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyMaterialSwitch
+                <com.tessera.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_double_tap_to_lock"
                     style="@style/SettingsSwitchStyle"
                     android:layout_width="match_parent"
@@ -166,14 +166,14 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyTextView
+                <com.tessera.commons.views.MyTextView
                     android:id="@+id/settings_drawer_column_count_label"
                     style="@style/SettingsTextLabelStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/column_count" />
 
-                <org.fossify.commons.views.MyTextView
+                <com.tessera.commons.views.MyTextView
                     android:id="@+id/settings_drawer_column_count"
                     style="@style/SettingsTextValueStyle"
                     android:layout_width="wrap_content"
@@ -190,7 +190,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyMaterialSwitch
+                <com.tessera.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_show_search_bar"
                     style="@style/SettingsSwitchStyle"
                     android:layout_width="match_parent"
@@ -206,7 +206,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyMaterialSwitch
+                <com.tessera.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_open_keyboard_on_app_drawer"
                     style="@style/SettingsSwitchStyle"
                     android:layout_width="match_parent"
@@ -222,7 +222,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyMaterialSwitch
+                <com.tessera.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_close_app_drawer_on_other_app"
                     style="@style/SettingsSwitchStyle"
                     android:layout_width="match_parent"
@@ -238,7 +238,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyMaterialSwitch
+                <com.tessera.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_show_drawer_app_labels"
                     style="@style/SettingsSwitchStyle"
                     android:layout_width="match_parent"
@@ -265,14 +265,14 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyTextView
+                <com.tessera.commons.views.MyTextView
                     android:id="@+id/settings_home_screen_row_count_label"
                     style="@style/SettingsTextLabelStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/row_count" />
 
-                <org.fossify.commons.views.MyTextView
+                <com.tessera.commons.views.MyTextView
                     android:id="@+id/settings_home_screen_row_count"
                     style="@style/SettingsTextValueStyle"
                     android:layout_width="wrap_content"
@@ -289,14 +289,14 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyTextView
+                <com.tessera.commons.views.MyTextView
                     android:id="@+id/settings_home_screen_column_count_label"
                     style="@style/SettingsTextLabelStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/column_count" />
 
-                <org.fossify.commons.views.MyTextView
+                <com.tessera.commons.views.MyTextView
                     android:id="@+id/settings_home_screen_column_count"
                     style="@style/SettingsTextValueStyle"
                     android:layout_width="wrap_content"
@@ -313,7 +313,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_background">
 
-                <org.fossify.commons.views.MyMaterialSwitch
+                <com.tessera.commons.views.MyMaterialSwitch
                     android:id="@+id/settings_show_home_app_labels"
                     style="@style/SettingsSwitchStyle"
                     android:layout_width="match_parent"

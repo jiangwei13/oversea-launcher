@@ -14,10 +14,10 @@ import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.bumptech.glide.request.target.DrawableImageViewTarget
 import com.bumptech.glide.request.transition.Transition
 import com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller
-import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.getColoredDrawableWithColor
-import org.fossify.commons.extensions.getProperTextColor
-import org.fossify.commons.extensions.realScreenSize
+import com.tessera.commons.extensions.beVisibleIf
+import com.tessera.commons.extensions.getColoredDrawableWithColor
+import com.tessera.commons.extensions.getProperTextColor
+import com.tessera.commons.extensions.realScreenSize
 import com.tessera.launcher.R
 import com.tessera.launcher.activities.SimpleActivity
 import com.tessera.launcher.databinding.ItemLauncherLabelBinding

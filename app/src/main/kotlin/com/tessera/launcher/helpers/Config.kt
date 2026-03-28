@@ -1,7 +1,7 @@
 package com.tessera.launcher.helpers
 
 import android.content.Context
-import org.fossify.commons.helpers.BaseConfig
+import com.tessera.commons.helpers.BaseConfig
 import com.tessera.launcher.R
 
 class Config(context: Context) : BaseConfig(context) {

@@ -2,9 +2,9 @@ package com.tessera.launcher.models
 
 import android.graphics.drawable.Drawable
 import androidx.room.*
-import org.fossify.commons.extensions.normalizeString
-import org.fossify.commons.helpers.SORT_BY_TITLE
-import org.fossify.commons.helpers.SORT_DESCENDING
+import com.tessera.commons.extensions.normalizeString
+import com.tessera.commons.helpers.SORT_BY_TITLE
+import com.tessera.commons.helpers.SORT_DESCENDING
 
 @Entity(tableName = "apps", indices = [(Index(value = ["package_name"], unique = true))])
 data class AppLauncher(

@@ -5,16 +5,16 @@ import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
-import org.fossify.commons.dialogs.RadioGroupDialog
-import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.getProperPrimaryColor
-import org.fossify.commons.extensions.launchMoreAppsFromUsIntent
-import org.fossify.commons.extensions.updateTextColors
-import org.fossify.commons.extensions.viewBinding
-import org.fossify.commons.helpers.NavigationIcon
-import org.fossify.commons.helpers.isTiramisuPlus
-import org.fossify.commons.models.FAQItem
-import org.fossify.commons.models.RadioItem
+import com.tessera.commons.dialogs.RadioGroupDialog
+import com.tessera.commons.extensions.beVisibleIf
+import com.tessera.commons.extensions.getProperPrimaryColor
+import com.tessera.commons.extensions.launchMoreAppsFromUsIntent
+import com.tessera.commons.extensions.updateTextColors
+import com.tessera.commons.extensions.viewBinding
+import com.tessera.commons.helpers.NavigationIcon
+import com.tessera.commons.helpers.isTiramisuPlus
+import com.tessera.commons.models.FAQItem
+import com.tessera.commons.models.RadioItem
 import com.tessera.launcher.BuildConfig
 import com.tessera.launcher.R
 import com.tessera.launcher.databinding.ActivitySettingsBinding
@@ -83,7 +83,7 @@ class SettingsActivity : SimpleActivity() {
     private fun refreshMenuItems() {
         binding.settingsToolbar.menu.apply {
             findItem(R.id.more_apps_from_us).isVisible =
-                !resources.getBoolean(org.fossify.commons.R.bool.hide_google_relations)
+                !resources.getBoolean(com.tessera.commons.R.bool.hide_google_relations)
         }
     }
 
@@ -163,7 +163,7 @@ class SettingsActivity : SimpleActivity() {
                     RadioItem(
                         id = i,
                         title = resources.getQuantityString(
-                            org.fossify.commons.R.plurals.column_counts, i, i
+                            com.tessera.commons.R.plurals.column_counts, i, i
                         )
                     )
                 )
@@ -207,7 +207,7 @@ class SettingsActivity : SimpleActivity() {
                     RadioItem(
                         id = i,
                         title = resources.getQuantityString(
-                            org.fossify.commons.R.plurals.row_counts, i, i
+                            com.tessera.commons.R.plurals.row_counts, i, i
                         )
                     )
                 )
@@ -233,7 +233,7 @@ class SettingsActivity : SimpleActivity() {
                     RadioItem(
                         id = i,
                         title = resources.getQuantityString(
-                            org.fossify.commons.R.plurals.column_counts, i, i
+                            com.tessera.commons.R.plurals.column_counts, i, i
                         )
                     )
                 )
@@ -276,17 +276,17 @@ class SettingsActivity : SimpleActivity() {
         val licenses = 0L
         val faqItems = ArrayList<FAQItem>()
 
-        if (!resources.getBoolean(org.fossify.commons.R.bool.hide_google_relations)) {
+        if (!resources.getBoolean(com.tessera.commons.R.bool.hide_google_relations)) {
             faqItems.add(
                 FAQItem(
-                    title = org.fossify.commons.R.string.faq_2_title_commons,
-                    text = org.fossify.commons.R.string.faq_2_text_commons
+                    title = com.tessera.commons.R.string.faq_2_title_commons,
+                    text = com.tessera.commons.R.string.faq_2_text_commons
                 )
             )
             faqItems.add(
                 FAQItem(
-                    title = org.fossify.commons.R.string.faq_6_title_commons,
-                    text = org.fossify.commons.R.string.faq_6_text_commons
+                    title = com.tessera.commons.R.string.faq_6_title_commons,
+                    text = com.tessera.commons.R.string.faq_6_text_commons
                 )
             )
         }

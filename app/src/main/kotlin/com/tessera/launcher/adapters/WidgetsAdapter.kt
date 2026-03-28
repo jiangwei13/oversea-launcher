@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import android.widget.RelativeLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import org.fossify.commons.extensions.getProperTextColor
+import com.tessera.commons.extensions.getProperTextColor
 import com.tessera.launcher.R
 import com.tessera.launcher.activities.SimpleActivity
 import com.tessera.launcher.databinding.ItemWidgetListItemsHolderBinding
@@ -73,7 +73,7 @@ class WidgetsAdapter(
             binding.widgetListItemsHolder.addView(widgetPreview.root)
 
             val endMargin = if (index == listItem.widgets.size - 1) {
-                activity.resources.getDimension(org.fossify.commons.R.dimen.medium_margin).toInt()
+                activity.resources.getDimension(com.tessera.commons.R.dimen.medium_margin).toInt()
             } else {
                 0
             }
@@ -85,7 +85,7 @@ class WidgetsAdapter(
 
             widgetPreview.widgetSize.apply {
                 text = if (widget.isShortcut) {
-                    activity.getString(org.fossify.commons.R.string.shortcut)
+                    activity.getString(com.tessera.commons.R.string.shortcut)
                 } else {
                     "${widget.widthCells} x ${widget.heightCells}"
                 }
@@ -93,7 +93,7 @@ class WidgetsAdapter(
             }
 
             (widgetPreview.widgetImage.layoutParams as RelativeLayout.LayoutParams).apply {
-                marginStart = activity.resources.getDimension(org.fossify.commons.R.dimen.activity_margin).toInt()
+                marginStart = activity.resources.getDimension(com.tessera.commons.R.dimen.activity_margin).toInt()
                 marginEnd = endMargin
                 width = imageSize
                 height = imageSize

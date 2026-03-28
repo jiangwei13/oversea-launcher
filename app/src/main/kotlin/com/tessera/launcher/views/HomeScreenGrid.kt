@@ -43,16 +43,16 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.customview.widget.ExploreByTouchHelper
 import com.google.android.material.math.MathUtils
 import kotlinx.collections.immutable.toImmutableList
-import org.fossify.commons.extensions.adjustAlpha
-import org.fossify.commons.extensions.beGone
-import org.fossify.commons.extensions.beVisible
-import org.fossify.commons.extensions.getContrastColor
-import org.fossify.commons.extensions.getProperBackgroundColor
-import org.fossify.commons.extensions.getProperTextColor
-import org.fossify.commons.extensions.performHapticFeedback
-import org.fossify.commons.helpers.FontHelper
-import org.fossify.commons.helpers.ensureBackgroundThread
-import org.fossify.commons.helpers.isSPlus
+import com.tessera.commons.extensions.adjustAlpha
+import com.tessera.commons.extensions.beGone
+import com.tessera.commons.extensions.beVisible
+import com.tessera.commons.extensions.getContrastColor
+import com.tessera.commons.extensions.getProperBackgroundColor
+import com.tessera.commons.extensions.getProperTextColor
+import com.tessera.commons.extensions.performHapticFeedback
+import com.tessera.commons.helpers.FontHelper
+import com.tessera.commons.helpers.ensureBackgroundThread
+import com.tessera.commons.helpers.isSPlus
 import com.tessera.launcher.R
 import com.tessera.launcher.activities.MainActivity
 import com.tessera.launcher.databinding.HomeScreenGridBinding
@@ -90,11 +90,11 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
     private var iconMargin =
         (context.resources.getDimension(R.dimen.icon_side_margin) * 5 / columnCount).toInt()
     private var labelSideMargin =
-        context.resources.getDimension(org.fossify.commons.R.dimen.small_margin).toInt()
+        context.resources.getDimension(com.tessera.commons.R.dimen.small_margin).toInt()
     private var roundedCornerRadius =
-        context.resources.getDimension(org.fossify.commons.R.dimen.activity_margin)
+        context.resources.getDimension(com.tessera.commons.R.dimen.activity_margin)
     private var folderPadding =
-        context.resources.getDimension(org.fossify.commons.R.dimen.medium_margin)
+        context.resources.getDimension(com.tessera.commons.R.dimen.medium_margin)
     private var pageIndicatorRadius =
         context.resources.getDimension(R.dimen.page_indicator_dot_radius)
     private var pageIndicatorMargin = context.resources.getDimension(R.dimen.page_indicator_margin)
@@ -151,27 +151,27 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
         val customTypeface = FontHelper.getTypeface(context)
         textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
-            textSize = context.resources.getDimension(org.fossify.commons.R.dimen.smaller_text_size)
+            textSize = context.resources.getDimension(com.tessera.commons.R.dimen.smaller_text_size)
             setShadowLayer(2f, 0f, 0f, Color.BLACK)
             typeface = customTypeface
         }
 
         contrastTextPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = context.getProperTextColor()
-            textSize = context.resources.getDimension(org.fossify.commons.R.dimen.smaller_text_size)
+            textSize = context.resources.getDimension(com.tessera.commons.R.dimen.smaller_text_size)
             setShadowLayer(2f, 0f, 0f, context.getProperTextColor().getContrastColor())
             typeface = customTypeface
         }
 
         folderTitleTextPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = context.getProperTextColor()
-            textSize = context.resources.getDimension(org.fossify.commons.R.dimen.medium_text_size)
+            textSize = context.resources.getDimension(com.tessera.commons.R.dimen.medium_text_size)
             typeface = customTypeface
         }
 
         dragShadowCirclePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = context.resources.getColor(org.fossify.commons.R.color.hint_white)
-            strokeWidth = context.resources.getDimension(org.fossify.commons.R.dimen.small_margin)
+            color = context.resources.getColor(com.tessera.commons.R.color.hint_white)
+            strokeWidth = context.resources.getDimension(com.tessera.commons.R.dimen.small_margin)
             style = Paint.Style.STROKE
         }
 
@@ -199,7 +199,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
             val navIgnoring = insets.getInsetsIgnoringVisibility(Type.navigationBars())
 
             val sideMargin = context.resources
-                .getDimension(org.fossify.commons.R.dimen.normal_margin).toInt()
+                .getDimension(com.tessera.commons.R.dimen.normal_margin).toInt()
 
             val newLeft   = sideMargin + bars.left
             val newRight  = sideMargin + bars.right
@@ -734,7 +734,7 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
                     val parentItem = potentialParent.copy(
                         type = ITEM_TYPE_FOLDER,
                         id = null,
-                        title = resources.getString(org.fossify.commons.R.string.folder)
+                        title = resources.getString(com.tessera.commons.R.string.folder)
                     )
                     ensureBackgroundThread {
                         val newId = context.homeScreenGridItemsDB.insert(parentItem)

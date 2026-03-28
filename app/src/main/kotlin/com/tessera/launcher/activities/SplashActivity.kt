@@ -1,7 +1,7 @@
 package com.tessera.launcher.activities
 
 import android.content.Intent
-import org.fossify.commons.activities.BaseSplashActivity
+import com.tessera.commons.activities.BaseSplashActivity
 
 class SplashActivity : BaseSplashActivity() {
     override fun initActivity() {

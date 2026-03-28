@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <org.fossify.commons.views.MySearchMenu
+    <com.tessera.commons.views.MySearchMenu
         android:id="@+id/search_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -18,19 +18,19 @@
         android:layout_below="@+id/search_bar"
         app:fastScrollEnabled="true">
 
-        <org.fossify.commons.views.MyRecyclerView
+        <com.tessera.commons.views.MyRecyclerView
             android:id="@+id/all_apps_grid"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/smaller_margin"
             android:layout_marginEnd="@dimen/smaller_margin"
             android:clipToPadding="false"
-            app:layoutManager="org.fossify.commons.views.MyGridLayoutManager"
+            app:layoutManager="com.tessera.commons.views.MyGridLayoutManager"
             app:spanCount="@integer/portrait_column_count" />
 
     </com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller>
 
-    <org.fossify.commons.views.MyTextView
+    <com.tessera.commons.views.MyTextView
         android:id="@+id/no_results_placeholder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
