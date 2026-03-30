@@ -11,6 +11,7 @@ plugins {
 }
 
 apply(plugin = "top.niunaijun.blackobfuscator")
+apply(plugin = "xml-class-guard")
 
 val keystorePropertiesFile: File = rootProject.file("keystore.properties")
 val keystoreProperties = Properties()
@@ -153,6 +154,15 @@ android {
     }
 }
 
+// XmlClassGuard 包名/类名混淆配置（参数由 ProguardBuilder 运行时替换）
+configure<com.xml.guard.entensions.GuardExtension> {
+    mappingFile = file("xml-class-mapping.txt")
+    packageChange = hashMapOf(
+        "com.tessera.launcher" to "com.tessera.launcher",
+    )
+    moveDir = hashMapOf()
+}
+
 // BlackObfuscator DEX 控制流混淆配置
 the<top.niunaijun.blackobfuscator.BlackObfuscatorExtension>().apply {
     // 仅 release 构建时启用
@@ -168,7 +178,7 @@ the<top.niunaijun.blackobfuscator.BlackObfuscatorExtension>().apply {
     setSkipAndroidComponents(false)
     setSkipCallbackLikeClasses(true)
     // 需要混淆的包前缀，最终是否进入 dex 控制流混淆还会经过 Kotlin 安全过滤
-//    setObfClass("com.tessera.launcher")
+    setObfClass("")
 }
 
 detekt {
