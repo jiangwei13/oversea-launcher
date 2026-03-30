@@ -185,3 +185,36 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     detektPlugins(libs.compose.detekt)
 }
+
+// 一键混淆命令：./gradlew proguardObfuscate
+tasks.register("proguardObfuscate") {
+    group = "package"
+    description = "执行完整的代码混淆流程（包名重命名、字符串加密、垃圾代码注入、控制流混淆）"
+    doLast {
+        val jarFile = rootProject.file("../third-module/build_tools/jiagu/dynamic_builder.jar")
+        if (!jarFile.exists()) {
+            throw GradleException("dynamic_builder.jar 不存在: ${jarFile.absolutePath}，请先执行 :build_tools:jar")
+        }
+        val ksProps = Properties().apply {
+            val f = rootProject.file("keystore.properties")
+            if (f.exists()) load(f.inputStream())
+        }
+        val pkg = project.property("APP_ID").toString()
+        val ks = rootProject.file(ksProps.getProperty("storeFile", "")).absolutePath
+        val ksAlias = ksProps.getProperty("keyAlias", "")
+        val ksPass = ksProps.getProperty("keyPassword", "")
+
+        exec {
+            workingDir = rootProject.projectDir
+            commandLine(
+                "java", "-jar", jarFile.absolutePath,
+                "--pkg=$pkg",
+                "--proguard",
+                "--app-module=app",
+                "--ks=$ks",
+                "--ks-key-alias=$ksAlias",
+                "--ks-pass=$ksPass"
+            )
+        }
+    }
+}
