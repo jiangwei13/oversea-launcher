@@ -21,6 +21,8 @@ dependencyResolutionManagement {
     }
 }
 include(":app")
+include(":build_tools")
+project(":build_tools").projectDir = file("../third-module/build_tools/build_tools")
 includeBuild("../fossify-commons") {
     dependencySubstitution {
         substitute(module("com.tessera:commons")).using(project(":commons"))
