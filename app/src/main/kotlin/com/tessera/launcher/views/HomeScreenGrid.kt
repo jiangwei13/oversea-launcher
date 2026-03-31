@@ -1141,7 +1141,11 @@ class HomeScreenGrid(context: Context, attrs: AttributeSet, defStyle: Int) :
         widgetView.longPressListener = { x, y ->
             val activity = context as? MainActivity
             if (activity?.isAllAppsFragmentExpanded() == false) {
-                activity.showHomeIconMenu(x, widgetView.y, item, false)
+                // widgetView.y 是 View 坐标，转换为屏幕坐标
+                val loc = IntArray(2)
+                this@HomeScreenGrid.getLocationOnScreen(loc)
+                val screenY = widgetView.y + loc[1]
+                activity.showHomeIconMenu(x, screenY, item, false)
                 performHapticFeedback()
             }
         }

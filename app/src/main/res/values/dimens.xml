@@ -12,4 +12,12 @@
     <dimen name="min_folder_view_height">200dp</dimen>
     <dimen name="max_folder_view_height">500dp</dimen>
     <dimen name="menu_icon_size">24dp</dimen>
+
+    <!-- 自定义弹窗菜单 -->
+    <dimen name="popup_container_padding_v">30dp</dimen>
+    <dimen name="popup_container_padding_h">18dp</dimen>
+    <dimen name="popup_item_height">28dp</dimen>
+    <dimen name="popup_item_gap">18dp</dimen>
+    <dimen name="popup_item_text_size">16sp</dimen>
+    <dimen name="popup_width">212dp</dimen>
 </resources>

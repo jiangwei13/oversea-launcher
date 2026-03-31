@@ -27,26 +27,21 @@ import android.os.Looper
 import android.provider.Settings
 import android.provider.Telephony
 import android.telecom.TelecomManager
-import android.view.ContextThemeWrapper
 import android.view.GestureDetector
 import android.view.Gravity
-import android.view.Menu
 import android.view.MotionEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.animation.DecelerateInterpolator
-import androidx.appcompat.widget.PopupMenu
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.net.toUri
 import androidx.core.view.GestureDetectorCompat
 import androidx.core.view.isVisible
-import androidx.core.view.iterator
 import androidx.viewbinding.ViewBinding
 import kotlinx.collections.immutable.toImmutableList
 import com.tessera.commons.extensions.appLaunched
 import com.tessera.commons.extensions.beVisible
 import com.tessera.commons.extensions.getContrastColor
-import com.tessera.commons.extensions.getPopupMenuTheme
 import com.tessera.commons.extensions.getProperBackgroundColor
 import com.tessera.commons.extensions.insetsController
 import com.tessera.commons.extensions.isPackageInstalled
@@ -92,6 +87,7 @@ import com.tessera.launcher.helpers.REQUEST_CREATE_SHORTCUT
 import com.tessera.launcher.helpers.REQUEST_SET_DEFAULT
 import com.tessera.launcher.helpers.UNINSTALL_APP_REQUEST_CODE
 import com.tessera.launcher.interfaces.FlingListener
+import com.tessera.launcher.views.LauncherPopupMenu
 import com.tessera.launcher.interfaces.ItemMenuListener
 import com.tessera.launcher.models.AppLauncher
 import com.tessera.launcher.models.HiddenIcon
@@ -113,7 +109,7 @@ class MainActivity : SimpleActivity(), FlingListener {
     private var mIgnoreXMoveEvents = false
     private var mIgnoreYMoveEvents = false
     private var mLongPressedIcon: HomeScreenGridItem? = null
-    private var mOpenPopupMenu: PopupMenu? = null
+    private var mOpenPopupMenu: LauncherPopupMenu? = null
     private var mLastTouchCoords = Pair(-1f, -1f)
     private var mActionOnCanBindWidget: ((granted: Boolean) -> Unit)? = null
     private var mActionOnWidgetConfiguredWidget: ((granted: Boolean) -> Unit)? = null
@@ -797,9 +793,14 @@ class MainActivity : SimpleActivity(), FlingListener {
             binding.mainHolder.performHapticFeedback()
         }
 
+        // 将 View 坐标转换为屏幕绝对坐标
+        val screenLocation = IntArray(2)
+        binding.homeScreenGrid.root.getLocationOnScreen(screenLocation)
+        val screenX = x + screenLocation[0]
         val anchorY = binding.homeScreenGrid.root.sideMargins.top +
                 (clickedGridItem.top * binding.homeScreenGrid.root.cellHeight.toFloat())
-        showHomeIconMenu(x, anchorY, clickedGridItem, false)
+        val screenY = anchorY + screenLocation[1]
+        showHomeIconMenu(screenX, screenY, clickedGridItem, false)
     }
 
     fun showHomeIconMenu(
@@ -810,20 +811,23 @@ class MainActivity : SimpleActivity(), FlingListener {
     ) {
         binding.homeScreenGrid.root.hideResizeLines()
         mLongPressedIcon = gridItem
+        // anchorY 统一为屏幕绝对坐标
         val anchorY = if (isOnAllAppsFragment || gridItem.type == ITEM_TYPE_WIDGET) {
             val iconSize = realScreenSize.x / config.drawerColumnCount
             y - iconSize / 2f
         } else {
+            // clickableRect 是 View 坐标，需转换为屏幕坐标
             val clickableRect = binding.homeScreenGrid.root.getClickableRect(gridItem)
-            clickableRect.top.toFloat() - binding.homeScreenGrid.root.getCurrentIconSize() / 2f
+            val loc = IntArray(2)
+            binding.homeScreenGrid.root.getLocationOnScreen(loc)
+            clickableRect.top.toFloat() + loc[1] - binding.homeScreenGrid.root.getCurrentIconSize() / 2f
         }
-
-        binding.homeScreenPopupMenuAnchor.x = x
-        binding.homeScreenPopupMenuAnchor.y = anchorY
 
         if (mOpenPopupMenu == null) {
             mOpenPopupMenu = handleGridItemPopupMenu(
-                anchorView = binding.homeScreenPopupMenuAnchor,
+                parentView = binding.homeScreenGrid.root,
+                touchX = x,
+                touchY = anchorY,
                 gridItem = gridItem,
                 isOnAllAppsFragment = isOnAllAppsFragment,
                 listener = menuListener
@@ -837,21 +841,20 @@ class MainActivity : SimpleActivity(), FlingListener {
         binding.homeScreenGrid.root.itemDraggingStarted(mLongPressedIcon!!)
     }
 
-    private fun showMainLongPressMenu(x: Float, y: Float) {
+    private fun showMainLongPressMenu(viewX: Float, viewY: Float) {
         binding.homeScreenGrid.root.hideResizeLines()
-        binding.homeScreenPopupMenuAnchor.x = x
-        binding.homeScreenPopupMenuAnchor.y =
-            y - resources.getDimension(R.dimen.long_press_anchor_button_offset_y) * 2
-        val contextTheme = ContextThemeWrapper(this, getPopupMenuTheme())
-        PopupMenu(
-            contextTheme,
-            binding.homeScreenPopupMenuAnchor,
-            Gravity.TOP or Gravity.END
-        ).apply {
-            inflate(R.menu.menu_home_screen)
-            menu.findItem(R.id.set_as_default).isVisible = !isDefaultLauncher()
-            setOnMenuItemClickListener { item ->
-                when (item.itemId) {
+        // 将 View 坐标转换为屏幕绝对坐标
+        val screenLocation = IntArray(2)
+        binding.homeScreenGrid.root.getLocationOnScreen(screenLocation)
+        val screenX = viewX + screenLocation[0]
+        val screenY = viewY + screenLocation[1]
+        LauncherPopupMenu(this, binding.homeScreenGrid.root).apply {
+            addItem(R.id.widgets, getString(com.tessera.commons.R.string.widgets))
+            addItem(R.id.wallpapers, getString(com.tessera.commons.R.string.wallpapers))
+            addItem(R.id.launcher_settings, getString(R.string.launcher_settings))
+            addItem(R.id.set_as_default, getString(com.tessera.commons.R.string.set_as_default), visible = !isDefaultLauncher())
+            setOnItemClickListener { id ->
+                when (id) {
                     R.id.widgets -> showWidgetsFragment()
                     R.id.wallpapers -> launchWallpapersIntent()
                     R.id.launcher_settings -> launchSettings()
@@ -859,7 +862,7 @@ class MainActivity : SimpleActivity(), FlingListener {
                 }
                 true
             }
-            show()
+            showAtTouchPosition(screenX, screenY)
         }
     }
 
@@ -967,18 +970,6 @@ class MainActivity : SimpleActivity(), FlingListener {
         override fun onDismiss() {
             mOpenPopupMenu = null
             resetFragmentTouches()
-        }
-
-        override fun beforeShow(menu: Menu) {
-            var visibleMenuItems = 0
-            for (item in menu.iterator()) {
-                if (item.isVisible) {
-                    visibleMenuItems++
-                }
-            }
-            val yOffset =
-                resources.getDimension(R.dimen.long_press_anchor_button_offset_y) * (visibleMenuItems - 1)
-            binding.homeScreenPopupMenuAnchor.y -= yOffset
         }
     }
 

@@ -12,22 +12,10 @@ import android.graphics.Rect
 import android.net.Uri
 import android.os.Process
 import android.provider.Settings
-import android.view.ContextThemeWrapper
-import android.view.Gravity
-import android.view.Menu
 import android.view.View
-import androidx.appcompat.widget.PopupMenu
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.drawable.toDrawable
-import androidx.core.view.MenuCompat
-import androidx.core.view.forEach
-import com.google.android.material.color.MaterialColors
-import com.tessera.commons.extensions.getPopupMenuTheme
-import com.tessera.commons.extensions.getProperTextColor
-import com.tessera.commons.extensions.isDynamicTheme
 import com.tessera.commons.extensions.showErrorToast
-import com.tessera.commons.helpers.isQPlus
-import com.tessera.commons.helpers.isSPlus
 import com.tessera.launcher.R
 import com.tessera.launcher.activities.SettingsActivity
 import com.tessera.launcher.helpers.ITEM_TYPE_FOLDER
@@ -36,6 +24,7 @@ import com.tessera.launcher.helpers.ITEM_TYPE_WIDGET
 import com.tessera.launcher.helpers.UNINSTALL_APP_REQUEST_CODE
 import com.tessera.launcher.interfaces.ItemMenuListener
 import com.tessera.launcher.models.HomeScreenGridItem
+import com.tessera.launcher.views.LauncherPopupMenu
 
 fun Activity.launchApp(packageName: String, activityName: String) {
     try {
@@ -80,38 +69,38 @@ fun Activity.uninstallApp(packageName: String) {
 }
 
 fun Activity.handleGridItemPopupMenu(
-    anchorView: View,
+    parentView: View,
+    touchX: Float,
+    touchY: Float,
     gridItem: HomeScreenGridItem,
     isOnAllAppsFragment: Boolean,
     listener: ItemMenuListener,
-): PopupMenu {
-    val contextTheme = ContextThemeWrapper(this, getPopupMenuTheme())
-    return PopupMenu(contextTheme, anchorView, Gravity.TOP or Gravity.END).apply {
-        if (isQPlus()) {
-            setForceShowIcon(true)
+): LauncherPopupMenu {
+    return LauncherPopupMenu(this, parentView).apply {
+        // 主操作菜单项
+        if (gridItem.type == ITEM_TYPE_ICON) {
+            addItem(R.id.app_info, getString(R.string.app_info))
+        }
+        if (gridItem.type == ITEM_TYPE_ICON && isOnAllAppsFragment) {
+            addItem(R.id.hide_icon, getString(com.tessera.commons.R.string.hide))
+        }
+        if (gridItem.type == ITEM_TYPE_WIDGET) {
+            addItem(R.id.resize, getString(com.tessera.commons.R.string.resize))
+        }
+        if ((gridItem.type == ITEM_TYPE_ICON || gridItem.type == ITEM_TYPE_FOLDER) && !isOnAllAppsFragment) {
+            addItem(R.id.rename, getString(com.tessera.commons.R.string.rename))
+        }
+        if (!isOnAllAppsFragment) {
+            addItem(R.id.remove, getString(com.tessera.commons.R.string.remove))
+        }
+        if (gridItem.type == ITEM_TYPE_ICON
+            && canAppBeUninstalled(gridItem.packageName)
+            && gridItem.packageName != packageName
+        ) {
+            addItem(R.id.uninstall, getString(R.string.uninstall))
         }
 
-        inflate(R.menu.menu_app_icon)
-        menu.forEach {
-            val default = getProperTextColor()
-            val color = if (isSPlus() && isDynamicTheme()) {
-                default
-            } else {
-                MaterialColors.getColor(contextTheme, android.R.attr.actionMenuTextColor, default)
-            }
-            it.iconTintList = ColorStateList.valueOf(color)
-        }
-        menu.findItem(R.id.rename).isVisible =
-            (gridItem.type == ITEM_TYPE_ICON || gridItem.type == ITEM_TYPE_FOLDER) && !isOnAllAppsFragment
-        menu.findItem(R.id.hide_icon).isVisible =
-            gridItem.type == ITEM_TYPE_ICON && isOnAllAppsFragment
-        menu.findItem(R.id.resize).isVisible = gridItem.type == ITEM_TYPE_WIDGET
-        menu.findItem(R.id.app_info).isVisible = gridItem.type == ITEM_TYPE_ICON
-        menu.findItem(R.id.uninstall).isVisible = gridItem.type == ITEM_TYPE_ICON
-                && canAppBeUninstalled(gridItem.packageName)
-                && gridItem.packageName != packageName
-        menu.findItem(R.id.remove).isVisible = !isOnAllAppsFragment
-
+        // 应用快捷方式
         val launcherApps =
             applicationContext.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
         val shortcuts = if (launcherApps.hasShortcutHostPermission()) {
@@ -127,36 +116,27 @@ fun Activity.handleGridItemPopupMenu(
             null
         }
 
-        val hasShortcuts = !shortcuts.isNullOrEmpty()
-        MenuCompat.setGroupDividerEnabled(menu, hasShortcuts)
-        menu.setGroupVisible(R.id.group_shortcuts, hasShortcuts)
-        if (hasShortcuts) {
+        if (!shortcuts.isNullOrEmpty()) {
             val iconSize = resources.getDimensionPixelSize(R.dimen.menu_icon_size)
-            shortcuts?.forEach { shortcutInfo ->
+            shortcuts.forEach { shortcutInfo ->
                 val iconDrawable = launcherApps.getShortcutIconDrawable(
                     shortcutInfo, resources.displayMetrics.densityDpi
                 )
-
-                menu.add(R.id.group_shortcuts, Menu.NONE, Menu.NONE, shortcutInfo.getLabel())
-                    .setIcon(
-                        (iconDrawable ?: Color.TRANSPARENT.toDrawable())
-                            .toBitmap(width = iconSize, height = iconSize)
-                            .toDrawable(resources)
-                    )
-                    .setOnMenuItemClickListener { _ ->
-                        listener.onAnyClick()
-                        val id = shortcutInfo.id
-                        val packageName = shortcutInfo.`package`
-                        val userHandle = Process.myUserHandle()
-                        launcherApps.startShortcut(packageName, id, Rect(), null, userHandle)
-                        true
-                    }
+                val icon = (iconDrawable ?: Color.TRANSPARENT.toDrawable())
+                    .toBitmap(width = iconSize, height = iconSize)
+                    .toDrawable(resources)
+                addItem(shortcutInfo.getLabel() ?: "", icon) {
+                    listener.onAnyClick()
+                    val id = shortcutInfo.id
+                    val pkg = shortcutInfo.`package`
+                    launcherApps.startShortcut(pkg, id, Rect(), null, Process.myUserHandle())
+                }
             }
         }
 
-        setOnMenuItemClickListener { item ->
+        setOnItemClickListener { id ->
             listener.onAnyClick()
-            when (item.itemId) {
+            when (id) {
                 R.id.hide_icon -> listener.hide(gridItem)
                 R.id.rename -> listener.rename(gridItem)
                 R.id.resize -> listener.resize(gridItem)
@@ -171,8 +151,6 @@ fun Activity.handleGridItemPopupMenu(
             listener.onDismiss()
         }
 
-        listener.beforeShow(menu)
-
-        show()
+        showAtTouchPosition(touchX, touchY)
     }
 }
