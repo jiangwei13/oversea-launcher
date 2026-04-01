@@ -13,6 +13,18 @@
     <dimen name="max_folder_view_height">500dp</dimen>
     <dimen name="menu_icon_size">24dp</dimen>
 
+    <!-- 设置页面卡片 -->
+    <dimen name="settings_card_corner_radius">10dp</dimen>
+    <dimen name="settings_card_elevation">2dp</dimen>
+    <dimen name="settings_card_margin_h">16dp</dimen>
+    <dimen name="settings_card_margin_v">8dp</dimen>
+    <dimen name="settings_card_padding">16dp</dimen>
+    <dimen name="settings_label_tag_radius">3dp</dimen>
+    <dimen name="settings_label_tag_padding_h">8dp</dimen>
+    <dimen name="settings_label_tag_padding_v">4dp</dimen>
+    <dimen name="settings_switch_width">62dp</dimen>
+    <dimen name="settings_switch_height">26dp</dimen>
+
     <!-- 自定义弹窗菜单 -->
     <dimen name="popup_container_padding_v">30dp</dimen>
     <dimen name="popup_container_padding_h">18dp</dimen>

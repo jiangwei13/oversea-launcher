@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/settings_coordinator"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/settings_page_bg">
 
     <com.tessera.commons.views.MyAppBarLayout
         android:id="@+id/settings_appbar"
@@ -34,293 +35,430 @@
             android:id="@+id/settings_holder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
 
-            <TextView
-                android:id="@+id/settings_color_customization_section_label"
-                style="@style/SettingsSectionLabelStyle"
+            <!-- Look & feel 卡片 -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/color_customization" />
+                android:layout_marginHorizontal="@dimen/settings_card_margin_h"
+                android:layout_marginTop="@dimen/settings_card_margin_v"
+                app:cardBackgroundColor="@color/settings_card_bg"
+                app:cardCornerRadius="@dimen/settings_card_corner_radius"
+                app:cardElevation="@dimen/settings_card_elevation"
+                app:strokeWidth="0dp">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/settings_color_customization_holder"
-                style="@style/SettingsHolderTextViewOneLinerStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <com.tessera.commons.views.MyTextView
-                    android:id="@+id/settings_color_customization_label"
-                    style="@style/SettingsTextLabelStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/customize_colors"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <include
-                android:id="@+id/settings_color_customization_divider"
-                layout="@layout/divider" />
-
-            <TextView
-                android:id="@+id/settings_general_settings_label"
-                style="@style/SettingsSectionLabelStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/general_settings" />
-
-            <com.tessera.commons.views.PurchaseThankYouItem
-                android:id="@+id/settings_purchase_thank_you_holder"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <RelativeLayout
-                android:id="@+id/settings_use_english_holder"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
-
-                <com.tessera.commons.views.MyMaterialSwitch
-                    android:id="@+id/settings_use_english"
-                    style="@style/SettingsSwitchStyle"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/use_english_language" />
+                    android:orientation="vertical">
 
-            </RelativeLayout>
+                    <TextView
+                        android:id="@+id/settings_color_customization_section_label"
+                        style="@style/SettingsSectionLabelStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/color_customization" />
 
-            <RelativeLayout
-                android:id="@+id/settings_language_holder"
-                style="@style/SettingsHolderTextViewStyle"
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/settings_color_customization_holder"
+                        style="@style/SettingsHolderTextViewOneLinerStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_color_customization_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/customize_colors"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- General 卡片 -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
+                android:layout_marginHorizontal="@dimen/settings_card_margin_h"
+                android:layout_marginTop="@dimen/settings_card_margin_v"
+                app:cardBackgroundColor="@color/settings_card_bg"
+                app:cardCornerRadius="@dimen/settings_card_corner_radius"
+                app:cardElevation="@dimen/settings_card_elevation"
+                app:strokeWidth="0dp">
 
-                <com.tessera.commons.views.MyTextView
-                    android:id="@+id/settings_language_label"
-                    style="@style/SettingsTextLabelStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/language" />
-
-                <com.tessera.commons.views.MyTextView
-                    android:id="@+id/settings_language"
-                    style="@style/SettingsTextValueStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/settings_language_label"
-                    tools:text="English" />
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/settings_manage_hidden_icons_holder"
-                style="@style/SettingsHolderTextViewOneLinerStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
-
-                <com.tessera.commons.views.MyTextView
-                    android:id="@+id/settings_manage_hidden_icons"
-                    style="@style/SettingsTextLabelStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/manage_hidden_icons" />
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/settings_double_tap_to_lock_holder"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
-
-                <com.tessera.commons.views.MyMaterialSwitch
-                    android:id="@+id/settings_double_tap_to_lock"
-                    style="@style/SettingsSwitchStyle"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/double_tap_to_lock" />
+                    android:orientation="vertical">
 
-            </RelativeLayout>
+                    <TextView
+                        android:id="@+id/settings_general_settings_label"
+                        style="@style/SettingsSectionLabelStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/general_settings" />
 
-            <include
-                android:id="@+id/settings_general_settings_divider"
-                layout="@layout/divider" />
+                    <com.tessera.commons.views.PurchaseThankYouItem
+                        android:id="@+id/settings_purchase_thank_you_holder"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
 
-            <TextView
-                android:id="@+id/settings_drawer_settings_label"
-                style="@style/SettingsSectionLabelStyle"
+                    <RelativeLayout
+                        android:id="@+id/settings_use_english_holder"
+                        style="@style/SettingsHolderSwitchStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_use_english_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:text="@string/use_english_language" />
+
+                        <ImageView
+                            android:id="@+id/settings_use_english_switch"
+                            android:layout_width="@dimen/settings_switch_width"
+                            android:layout_height="@dimen/settings_switch_height"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/switch_off"
+                            tools:ignore="ContentDescription" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settings_language_holder"
+                        style="@style/SettingsHolderTextViewStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_language_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/language" />
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_language"
+                            style="@style/SettingsTextValueStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/settings_language_label"
+                            android:layout_marginTop="8dp"
+                            tools:text="English" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settings_manage_hidden_icons_holder"
+                        style="@style/SettingsHolderTextViewOneLinerStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_manage_hidden_icons"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/manage_hidden_icons" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settings_double_tap_to_lock_holder"
+                        style="@style/SettingsHolderSwitchStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_double_tap_to_lock_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:text="@string/double_tap_to_lock" />
+
+                        <ImageView
+                            android:id="@+id/settings_double_tap_to_lock_switch"
+                            android:layout_width="@dimen/settings_switch_width"
+                            android:layout_height="@dimen/settings_switch_height"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/switch_off"
+                            tools:ignore="ContentDescription" />
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- App drawer 卡片 -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/app_drawer_settings" />
+                android:layout_marginHorizontal="@dimen/settings_card_margin_h"
+                android:layout_marginTop="@dimen/settings_card_margin_v"
+                app:cardBackgroundColor="@color/settings_card_bg"
+                app:cardCornerRadius="@dimen/settings_card_corner_radius"
+                app:cardElevation="@dimen/settings_card_elevation"
+                app:strokeWidth="0dp">
 
-            <RelativeLayout
-                android:id="@+id/settings_drawer_column_count_holder"
-                style="@style/SettingsHolderTextViewStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
-
-                <com.tessera.commons.views.MyTextView
-                    android:id="@+id/settings_drawer_column_count_label"
-                    style="@style/SettingsTextLabelStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/column_count" />
-
-                <com.tessera.commons.views.MyTextView
-                    android:id="@+id/settings_drawer_column_count"
-                    style="@style/SettingsTextValueStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/settings_drawer_column_count_label"
-                    tools:text="3" />
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/settings_drawer_search_holder"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
-
-                <com.tessera.commons.views.MyMaterialSwitch
-                    android:id="@+id/settings_show_search_bar"
-                    style="@style/SettingsSwitchStyle"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/show_search" />
+                    android:orientation="vertical">
 
-            </RelativeLayout>
+                    <TextView
+                        android:id="@+id/settings_drawer_settings_label"
+                        style="@style/SettingsSectionLabelStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/app_drawer_settings" />
 
-            <RelativeLayout
-                android:id="@+id/settings_open_keyboard_on_app_drawer_holder"
-                style="@style/SettingsHolderSwitchStyle"
+                    <RelativeLayout
+                        android:id="@+id/settings_drawer_column_count_holder"
+                        style="@style/SettingsHolderTextViewStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_drawer_column_count_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/column_count" />
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_drawer_column_count"
+                            style="@style/SettingsTextValueStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/settings_drawer_column_count_label"
+                            android:layout_marginTop="8dp"
+                            tools:text="3" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settings_drawer_search_holder"
+                        style="@style/SettingsHolderSwitchStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_show_search_bar_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:text="@string/show_search" />
+
+                        <ImageView
+                            android:id="@+id/settings_show_search_bar_switch"
+                            android:layout_width="@dimen/settings_switch_width"
+                            android:layout_height="@dimen/settings_switch_height"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/switch_off"
+                            tools:ignore="ContentDescription" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settings_open_keyboard_on_app_drawer_holder"
+                        style="@style/SettingsHolderSwitchStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_open_keyboard_on_app_drawer_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_toStartOf="@+id/settings_open_keyboard_on_app_drawer_switch"
+                            android:layout_marginEnd="12dp"
+                            android:text="@string/auto_show_keyboard_in_app_drawer" />
+
+                        <ImageView
+                            android:id="@+id/settings_open_keyboard_on_app_drawer_switch"
+                            android:layout_width="@dimen/settings_switch_width"
+                            android:layout_height="@dimen/settings_switch_height"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/switch_off"
+                            tools:ignore="ContentDescription" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settings_close_app_drawer_on_other_app_holder"
+                        style="@style/SettingsHolderSwitchStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_close_app_drawer_on_other_app_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_toStartOf="@+id/settings_close_app_drawer_on_other_app_switch"
+                            android:layout_marginEnd="12dp"
+                            android:text="@string/close_app_drawer_on_app_open" />
+
+                        <ImageView
+                            android:id="@+id/settings_close_app_drawer_on_other_app_switch"
+                            android:layout_width="@dimen/settings_switch_width"
+                            android:layout_height="@dimen/settings_switch_height"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/switch_off"
+                            tools:ignore="ContentDescription" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settings_show_drawer_app_labels_holder"
+                        style="@style/SettingsHolderSwitchStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_show_drawer_app_labels_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:text="@string/show_app_labels" />
+
+                        <ImageView
+                            android:id="@+id/settings_show_drawer_app_labels_switch"
+                            android:layout_width="@dimen/settings_switch_width"
+                            android:layout_height="@dimen/settings_switch_height"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/switch_off"
+                            tools:ignore="ContentDescription" />
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Home screen 卡片 -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
+                android:layout_marginHorizontal="@dimen/settings_card_margin_h"
+                android:layout_marginTop="@dimen/settings_card_margin_v"
+                android:layout_marginBottom="@dimen/settings_card_margin_v"
+                app:cardBackgroundColor="@color/settings_card_bg"
+                app:cardCornerRadius="@dimen/settings_card_corner_radius"
+                app:cardElevation="@dimen/settings_card_elevation"
+                app:strokeWidth="0dp">
 
-                <com.tessera.commons.views.MyMaterialSwitch
-                    android:id="@+id/settings_open_keyboard_on_app_drawer"
-                    style="@style/SettingsSwitchStyle"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/auto_show_keyboard_in_app_drawer" />
+                    android:orientation="vertical">
 
-            </RelativeLayout>
+                    <TextView
+                        android:id="@+id/settings_home_screen_label"
+                        style="@style/SettingsSectionLabelStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_screen_settings" />
 
-            <RelativeLayout
-                android:id="@+id/settings_close_app_drawer_on_other_app_holder"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
+                    <RelativeLayout
+                        android:id="@+id/settings_home_screen_row_count_holder"
+                        style="@style/SettingsHolderTextViewStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
 
-                <com.tessera.commons.views.MyMaterialSwitch
-                    android:id="@+id/settings_close_app_drawer_on_other_app"
-                    style="@style/SettingsSwitchStyle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/close_app_drawer_on_app_open" />
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_home_screen_row_count_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/row_count" />
 
-            </RelativeLayout>
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_home_screen_row_count"
+                            style="@style/SettingsTextValueStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/settings_home_screen_row_count_label"
+                            android:layout_marginTop="8dp"
+                            tools:text="3" />
 
-            <RelativeLayout
-                android:id="@+id/settings_show_drawer_app_labels_holder"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
+                    </RelativeLayout>
 
-                <com.tessera.commons.views.MyMaterialSwitch
-                    android:id="@+id/settings_show_drawer_app_labels"
-                    style="@style/SettingsSwitchStyle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/show_app_labels" />
+                    <RelativeLayout
+                        android:id="@+id/settings_home_screen_column_count_holder"
+                        style="@style/SettingsHolderTextViewStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
 
-            </RelativeLayout>
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_home_screen_column_count_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/column_count" />
 
-            <include
-                android:id="@+id/settings_drawer_settings_divider"
-                layout="@layout/divider" />
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_home_screen_column_count"
+                            style="@style/SettingsTextValueStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/settings_home_screen_column_count_label"
+                            android:layout_marginTop="8dp"
+                            tools:text="3" />
 
-            <TextView
-                android:id="@+id/settings_home_screen_label"
-                style="@style/SettingsSectionLabelStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/home_screen_settings" />
+                    </RelativeLayout>
 
-            <RelativeLayout
-                android:id="@+id/settings_home_screen_row_count_holder"
-                style="@style/SettingsHolderTextViewStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
+                    <RelativeLayout
+                        android:id="@+id/settings_show_home_app_labels_holder"
+                        style="@style/SettingsHolderSwitchStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
 
-                <com.tessera.commons.views.MyTextView
-                    android:id="@+id/settings_home_screen_row_count_label"
-                    style="@style/SettingsTextLabelStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/row_count" />
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_show_home_app_labels_label"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:text="@string/show_app_labels" />
 
-                <com.tessera.commons.views.MyTextView
-                    android:id="@+id/settings_home_screen_row_count"
-                    style="@style/SettingsTextValueStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/settings_home_screen_row_count_label"
-                    tools:text="3" />
+                        <ImageView
+                            android:id="@+id/settings_show_home_app_labels_switch"
+                            android:layout_width="@dimen/settings_switch_width"
+                            android:layout_height="@dimen/settings_switch_height"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/switch_off"
+                            tools:ignore="ContentDescription" />
 
-            </RelativeLayout>
+                    </RelativeLayout>
 
-            <RelativeLayout
-                android:id="@+id/settings_home_screen_column_count_holder"
-                style="@style/SettingsHolderTextViewStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
+                </LinearLayout>
 
-                <com.tessera.commons.views.MyTextView
-                    android:id="@+id/settings_home_screen_column_count_label"
-                    style="@style/SettingsTextLabelStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/column_count" />
+            </com.google.android.material.card.MaterialCardView>
 
-                <com.tessera.commons.views.MyTextView
-                    android:id="@+id/settings_home_screen_column_count"
-                    style="@style/SettingsTextValueStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/settings_home_screen_column_count_label"
-                    tools:text="3" />
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/settings_show_home_app_labels_holder"
-                style="@style/SettingsHolderSwitchStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_background">
-
-                <com.tessera.commons.views.MyMaterialSwitch
-                    android:id="@+id/settings_show_home_app_labels"
-                    style="@style/SettingsSwitchStyle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/show_app_labels" />
-
-            </RelativeLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

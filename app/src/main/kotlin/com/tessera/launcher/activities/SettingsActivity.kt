@@ -5,11 +5,11 @@ import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
+import android.widget.ImageView
 import com.tessera.commons.dialogs.RadioGroupDialog
 import com.tessera.commons.extensions.beVisibleIf
-import com.tessera.commons.extensions.getProperPrimaryColor
 import com.tessera.commons.extensions.launchMoreAppsFromUsIntent
-import com.tessera.commons.extensions.updateTextColors
 import com.tessera.commons.extensions.viewBinding
 import com.tessera.commons.helpers.NavigationIcon
 import com.tessera.commons.helpers.isTiramisuPlus
@@ -30,6 +30,7 @@ import kotlin.system.exitProcess
 class SettingsActivity : SimpleActivity() {
 
     private val binding by viewBinding(ActivitySettingsBinding::inflate)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -57,16 +58,6 @@ class SettingsActivity : SimpleActivity() {
         setupShowHomeAppLabels()
         setupLanguage()
         setupManageHiddenIcons()
-        updateTextColors(binding.settingsHolder)
-
-        arrayOf(
-            binding.settingsColorCustomizationSectionLabel,
-            binding.settingsGeneralSettingsLabel,
-            binding.settingsDrawerSettingsLabel,
-            binding.settingsHomeScreenLabel
-        ).forEach {
-            it.setTextColor(getProperPrimaryColor())
-        }
     }
 
     private fun setupOptionsMenu() {
@@ -99,25 +90,28 @@ class SettingsActivity : SimpleActivity() {
                     && !isTiramisuPlus()
         )
 
-        binding.settingsUseEnglish.isChecked = config.useEnglish
-        binding.settingsUseEnglishHolder.setOnClickListener {
-            binding.settingsUseEnglish.toggle()
-            config.useEnglish = binding.settingsUseEnglish.isChecked
+        setupToggle(
+            switchView = binding.settingsUseEnglishSwitch,
+            holderView = binding.settingsUseEnglishHolder,
+            initialState = config.useEnglish
+        ) { checked ->
+            config.useEnglish = checked
             exitProcess(0)
         }
     }
 
     private fun setupDoubleTapToLock() {
         val devicePolicyManager = getSystemService(DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        binding.settingsDoubleTapToLock.isChecked = devicePolicyManager.isAdminActive(
+        val isActive = devicePolicyManager.isAdminActive(
             ComponentName(this, LockDeviceAdminReceiver::class.java)
         )
 
-        binding.settingsDoubleTapToLockHolder.setOnClickListener {
-            val isLockDeviceAdminActive = devicePolicyManager.isAdminActive(
-                ComponentName(this, LockDeviceAdminReceiver::class.java)
-            )
-            if (isLockDeviceAdminActive) {
+        setupToggle(
+            switchView = binding.settingsDoubleTapToLockSwitch,
+            holderView = binding.settingsDoubleTapToLockHolder,
+            initialState = isActive
+        ) { checked ->
+            if (!checked) {
                 devicePolicyManager.removeActiveAdmin(
                     ComponentName(this, LockDeviceAdminReceiver::class.java)
                 )
@@ -138,18 +132,23 @@ class SettingsActivity : SimpleActivity() {
 
     private fun setupOpenKeyboardOnAppDrawer() {
         binding.settingsOpenKeyboardOnAppDrawerHolder.beVisibleIf(config.showSearchBar)
-        binding.settingsOpenKeyboardOnAppDrawer.isChecked = config.autoShowKeyboardInAppDrawer
-        binding.settingsOpenKeyboardOnAppDrawerHolder.setOnClickListener {
-            binding.settingsOpenKeyboardOnAppDrawer.toggle()
-            config.autoShowKeyboardInAppDrawer = binding.settingsOpenKeyboardOnAppDrawer.isChecked
+
+        setupToggle(
+            switchView = binding.settingsOpenKeyboardOnAppDrawerSwitch,
+            holderView = binding.settingsOpenKeyboardOnAppDrawerHolder,
+            initialState = config.autoShowKeyboardInAppDrawer
+        ) { checked ->
+            config.autoShowKeyboardInAppDrawer = checked
         }
     }
 
     private fun setupCloseAppDrawerOnOtherAppOpen() {
-        binding.settingsCloseAppDrawerOnOtherApp.isChecked = config.closeAppDrawer
-        binding.settingsCloseAppDrawerOnOtherAppHolder.setOnClickListener {
-            binding.settingsCloseAppDrawerOnOtherApp.toggle()
-            config.closeAppDrawer = binding.settingsCloseAppDrawerOnOtherApp.isChecked
+        setupToggle(
+            switchView = binding.settingsCloseAppDrawerOnOtherAppSwitch,
+            holderView = binding.settingsCloseAppDrawerOnOtherAppHolder,
+            initialState = config.closeAppDrawer
+        ) { checked ->
+            config.closeAppDrawer = checked
         }
     }
 
@@ -180,20 +179,23 @@ class SettingsActivity : SimpleActivity() {
     }
 
     private fun setupDrawerSearchBar() {
-        val showSearchBar = config.showSearchBar
-        binding.settingsShowSearchBar.isChecked = showSearchBar
-        binding.settingsDrawerSearchHolder.setOnClickListener {
-            binding.settingsShowSearchBar.toggle()
-            config.showSearchBar = binding.settingsShowSearchBar.isChecked
-            binding.settingsOpenKeyboardOnAppDrawerHolder.beVisibleIf(config.showSearchBar)
+        setupToggle(
+            switchView = binding.settingsShowSearchBarSwitch,
+            holderView = binding.settingsDrawerSearchHolder,
+            initialState = config.showSearchBar
+        ) { checked ->
+            config.showSearchBar = checked
+            binding.settingsOpenKeyboardOnAppDrawerHolder.beVisibleIf(checked)
         }
     }
 
     private fun setupShowDrawerAppLabels() {
-        binding.settingsShowDrawerAppLabels.isChecked = config.showDrawerAppLabels
-        binding.settingsShowDrawerAppLabelsHolder.setOnClickListener {
-            binding.settingsShowDrawerAppLabels.toggle()
-            config.showDrawerAppLabels = binding.settingsShowDrawerAppLabels.isChecked
+        setupToggle(
+            switchView = binding.settingsShowDrawerAppLabelsSwitch,
+            holderView = binding.settingsShowDrawerAppLabelsHolder,
+            initialState = config.showDrawerAppLabels
+        ) { checked ->
+            config.showDrawerAppLabels = checked
         }
     }
 
@@ -250,10 +252,12 @@ class SettingsActivity : SimpleActivity() {
     }
 
     private fun setupShowHomeAppLabels() {
-        binding.settingsShowHomeAppLabels.isChecked = config.showHomeAppLabels
-        binding.settingsShowHomeAppLabelsHolder.setOnClickListener {
-            binding.settingsShowHomeAppLabels.toggle()
-            config.showHomeAppLabels = binding.settingsShowHomeAppLabels.isChecked
+        setupToggle(
+            switchView = binding.settingsShowHomeAppLabelsSwitch,
+            holderView = binding.settingsShowHomeAppLabelsHolder,
+            initialState = config.showHomeAppLabels
+        ) { checked ->
+            config.showHomeAppLabels = checked
         }
     }
 
@@ -269,6 +273,23 @@ class SettingsActivity : SimpleActivity() {
     private fun setupManageHiddenIcons() {
         binding.settingsManageHiddenIconsHolder.setOnClickListener {
             startActivity(Intent(this, HiddenIconsActivity::class.java))
+        }
+    }
+
+    private fun setupToggle(
+        switchView: ImageView,
+        holderView: View,
+        initialState: Boolean,
+        onToggle: (Boolean) -> Unit
+    ) {
+        switchView.setImageResource(if (initialState) R.drawable.switch_on else R.drawable.switch_off)
+        switchView.tag = initialState
+        holderView.setOnClickListener {
+            val currentState = switchView.tag as Boolean
+            val newState = !currentState
+            switchView.setImageResource(if (newState) R.drawable.switch_on else R.drawable.switch_off)
+            switchView.tag = newState
+            onToggle(newState)
         }
     }
 
