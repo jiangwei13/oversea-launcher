@@ -9,13 +9,10 @@ import android.view.View
 import android.widget.ImageView
 import com.tessera.commons.dialogs.RadioGroupDialog
 import com.tessera.commons.extensions.beVisibleIf
-import com.tessera.commons.extensions.launchMoreAppsFromUsIntent
 import com.tessera.commons.extensions.viewBinding
 import com.tessera.commons.helpers.NavigationIcon
 import com.tessera.commons.helpers.isTiramisuPlus
-import com.tessera.commons.models.FAQItem
 import com.tessera.commons.models.RadioItem
-import com.tessera.launcher.BuildConfig
 import com.tessera.launcher.R
 import com.tessera.launcher.databinding.ActivitySettingsBinding
 import com.tessera.launcher.extensions.config
@@ -45,7 +42,6 @@ class SettingsActivity : SimpleActivity() {
         setupTopAppBar(binding.settingsAppbar, NavigationIcon.Arrow)
         refreshMenuItems()
 
-        setupCustomizeColors()
         setupUseEnglish()
         setupDoubleTapToLock()
         setupCloseAppDrawerOnOtherAppOpen()
@@ -61,27 +57,9 @@ class SettingsActivity : SimpleActivity() {
     }
 
     private fun setupOptionsMenu() {
-        binding.settingsToolbar.setOnMenuItemClickListener { menuItem ->
-            when (menuItem.itemId) {
-                R.id.about -> launchAbout()
-                R.id.more_apps_from_us -> launchMoreAppsFromUsIntent()
-                else -> return@setOnMenuItemClickListener false
-            }
-            return@setOnMenuItemClickListener true
-        }
     }
 
     private fun refreshMenuItems() {
-        binding.settingsToolbar.menu.apply {
-            findItem(R.id.more_apps_from_us).isVisible =
-                !resources.getBoolean(com.tessera.commons.R.bool.hide_google_relations)
-        }
-    }
-
-    private fun setupCustomizeColors() {
-        binding.settingsColorCustomizationHolder.setOnClickListener {
-            startActivity(Intent(this, OloidCustomizationActivity::class.java))
-        }
     }
 
     private fun setupUseEnglish() {
@@ -293,31 +271,4 @@ class SettingsActivity : SimpleActivity() {
         }
     }
 
-    private fun launchAbout() {
-        val licenses = 0L
-        val faqItems = ArrayList<FAQItem>()
-
-        if (!resources.getBoolean(com.tessera.commons.R.bool.hide_google_relations)) {
-            faqItems.add(
-                FAQItem(
-                    title = com.tessera.commons.R.string.faq_2_title_commons,
-                    text = com.tessera.commons.R.string.faq_2_text_commons
-                )
-            )
-            faqItems.add(
-                FAQItem(
-                    title = com.tessera.commons.R.string.faq_6_title_commons,
-                    text = com.tessera.commons.R.string.faq_6_text_commons
-                )
-            )
-        }
-
-        startAboutActivity(
-            appNameId = R.string.app_name,
-            licenseMask = licenses,
-            versionName = BuildConfig.VERSION_NAME,
-            faqItems = faqItems,
-            showFAQBeforeMail = true
-        )
-    }
 }

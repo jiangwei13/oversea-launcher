@@ -17,7 +17,6 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/color_primary"
-            app:menu="@menu/menu_settings"
             app:title="@string/settings"
             app:titleTextAppearance="@style/AppTheme.ActionBar.TitleTextStyle" />
 
@@ -37,50 +36,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="16dp">
-
-            <!-- Look & feel 卡片 -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/settings_card_margin_h"
-                android:layout_marginTop="@dimen/settings_card_margin_v"
-                app:cardBackgroundColor="@color/settings_card_bg"
-                app:cardCornerRadius="@dimen/settings_card_corner_radius"
-                app:cardElevation="@dimen/settings_card_elevation"
-                app:strokeWidth="0dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/settings_color_customization_section_label"
-                        style="@style/SettingsSectionLabelStyle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/color_customization" />
-
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/settings_color_customization_holder"
-                        style="@style/SettingsHolderTextViewOneLinerStyle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                        <com.tessera.commons.views.MyTextView
-                            android:id="@+id/settings_color_customization_label"
-                            style="@style/SettingsTextLabelStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/customize_colors"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
 
             <!-- General 卡片 -->
             <com.google.android.material.card.MaterialCardView
@@ -104,11 +59,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/general_settings" />
-
-                    <com.tessera.commons.views.PurchaseThankYouItem
-                        android:id="@+id/settings_purchase_thank_you_holder"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
 
                     <RelativeLayout
                         android:id="@+id/settings_use_english_holder"
@@ -287,8 +237,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
-                            android:layout_toStartOf="@+id/settings_open_keyboard_on_app_drawer_switch"
-                            android:layout_marginEnd="12dp"
                             android:text="@string/auto_show_keyboard_in_app_drawer" />
 
                         <ImageView
@@ -314,8 +262,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
-                            android:layout_toStartOf="@+id/settings_close_app_drawer_on_other_app_switch"
-                            android:layout_marginEnd="12dp"
                             android:text="@string/close_app_drawer_on_app_open" />
 
                         <ImageView
