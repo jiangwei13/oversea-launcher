@@ -1,5 +1,5 @@
 package com.tessera.launcher
 
-import com.tessera.commons.FossifyApp
+import com.tessera.commons.BaseApp
 
-class OloidApp : FossifyApp()
+class OloidApp : BaseApp()
