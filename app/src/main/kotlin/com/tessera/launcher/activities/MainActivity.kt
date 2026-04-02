@@ -81,6 +81,7 @@ import com.tessera.launcher.helpers.ITEM_TYPE_ICON
 import com.tessera.launcher.helpers.ITEM_TYPE_SHORTCUT
 import com.tessera.launcher.helpers.ITEM_TYPE_WIDGET
 import com.tessera.launcher.helpers.IconCache
+import com.tessera.launcher.helpers.IconColorHelper
 import com.tessera.launcher.helpers.REQUEST_ALLOW_BINDING_WIDGET
 import com.tessera.launcher.helpers.REQUEST_CONFIGURE_WIDGET
 import com.tessera.launcher.helpers.REQUEST_CREATE_SHORTCUT
@@ -1099,13 +1100,7 @@ class MainActivity : SimpleActivity(), FlingListener {
                 ?: getDrawableForPackageName(packageName)
                 ?: continue
 
-            // 仅用小尺寸采样计算占位符平均颜色（24x24 = 576 像素，避免全分辨率遍历）
-            val colorSampleBitmap = drawable.toBitmap(
-                width = 24,
-                height = 24,
-                config = Bitmap.Config.ARGB_8888
-            )
-            val placeholderColor = calculateAverageColor(colorSampleBitmap)
+            val placeholderColor = IconColorHelper.calculatePlaceholderColor(drawable)
             allApps.add(
                 AppLauncher(
                     id = null,
@@ -1339,26 +1334,4 @@ class MainActivity : SimpleActivity(), FlingListener {
         }
     }
 
-    // taken from https://gist.github.com/maxjvh/a6ab15cbba9c82a5065d
-    private fun calculateAverageColor(bitmap: Bitmap): Int {
-        var red = 0
-        var green = 0
-        var blue = 0
-        val height = bitmap.height
-        val width = bitmap.width
-        var n = 0
-        val pixels = IntArray(width * height)
-        bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
-        var i = 0
-        while (i < pixels.size) {
-            val color = pixels[i]
-            red += Color.red(color)
-            green += Color.green(color)
-            blue += Color.blue(color)
-            n++
-            i += 1
-        }
-
-        return Color.rgb(red / n, green / n, blue / n)
-    }
 }
