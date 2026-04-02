@@ -1099,12 +1099,13 @@ class MainActivity : SimpleActivity(), FlingListener {
                 ?: getDrawableForPackageName(packageName)
                 ?: continue
 
-            val bitmap = drawable.toBitmap(
-                width = max(drawable.intrinsicWidth, 1),
-                height = max(drawable.intrinsicHeight, 1),
+            // 仅用小尺寸采样计算占位符平均颜色（24x24 = 576 像素，避免全分辨率遍历）
+            val colorSampleBitmap = drawable.toBitmap(
+                width = 24,
+                height = 24,
                 config = Bitmap.Config.ARGB_8888
             )
-            val placeholderColor = calculateAverageColor(bitmap)
+            val placeholderColor = calculateAverageColor(colorSampleBitmap)
             allApps.add(
                 AppLauncher(
                     id = null,
@@ -1113,7 +1114,7 @@ class MainActivity : SimpleActivity(), FlingListener {
                     activityName = activityName,
                     order = 0,
                     thumbnailColor = placeholderColor,
-                    drawable = bitmap.toDrawable(resources)
+                    drawable = drawable
                 )
             )
         }
