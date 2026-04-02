@@ -1100,7 +1100,7 @@ class MainActivity : SimpleActivity(), FlingListener {
                 ?: getDrawableForPackageName(packageName)
                 ?: continue
 
-            val placeholderColor = IconColorHelper.calculatePlaceholderColor(drawable)
+            val (iconDrawable, placeholderColor) = IconColorHelper.processIcon(drawable, resources)
             allApps.add(
                 AppLauncher(
                     id = null,
@@ -1109,7 +1109,7 @@ class MainActivity : SimpleActivity(), FlingListener {
                     activityName = activityName,
                     order = 0,
                     thumbnailColor = placeholderColor,
-                    drawable = drawable
+                    drawable = iconDrawable
                 )
             )
         }

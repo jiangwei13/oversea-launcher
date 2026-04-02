@@ -1,29 +1,34 @@
 package com.tessera.launcher.helpers
 
+import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import androidx.core.graphics.drawable.toBitmap
 
 /**
- * 图标颜色计算工具类，抽离自 MainActivity。
+ * 图标处理工具类，抽离自 MainActivity。
  * 此类需从 BlackObfuscator 控制流混淆中排除，避免像素遍历循环的性能下降。
  */
 object IconColorHelper {
 
     private const val COLOR_SAMPLE_SIZE = 24
+    // 图标显示尺寸，兼顾清晰度和性能（比原始 432x432 小很多）
+    private const val ICON_DISPLAY_SIZE = 128
 
     /**
-     * 从 Drawable 计算平均颜色，用于应用列表占位符色块。
-     * 使用小尺寸采样（24x24 = 576 像素）避免全分辨率遍历。
+     * 处理图标：转为 BitmapDrawable（兼容 Glide 缓存）并计算占位符颜色。
+     * 返回 Pair<BitmapDrawable, placeholderColor>
      */
-    fun calculatePlaceholderColor(drawable: Drawable): Int {
+    fun processIcon(drawable: Drawable, resources: Resources): Pair<BitmapDrawable, Int> {
         val bitmap = drawable.toBitmap(
-            width = COLOR_SAMPLE_SIZE,
-            height = COLOR_SAMPLE_SIZE,
+            width = ICON_DISPLAY_SIZE,
+            height = ICON_DISPLAY_SIZE,
             config = Bitmap.Config.ARGB_8888
         )
-        return calculateAverageColor(bitmap)
+        val color = calculateAverageColor(bitmap)
+        return BitmapDrawable(resources, bitmap) to color
     }
 
     // taken from https://gist.github.com/maxjvh/a6ab15cbba9c82a5065d
