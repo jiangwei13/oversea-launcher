@@ -285,7 +285,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/settings_card_margin_h"
                 android:layout_marginTop="@dimen/settings_card_margin_v"
-                android:layout_marginBottom="@dimen/settings_card_margin_v"
                 app:cardBackgroundColor="@color/settings_card_bg"
                 app:cardCornerRadius="@dimen/settings_card_corner_radius"
                 app:cardElevation="@dimen/settings_card_elevation"
@@ -373,6 +372,57 @@
                             android:layout_centerVertical="true"
                             android:src="@drawable/switch_off"
                             tools:ignore="ContentDescription" />
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- About 卡片 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/settings_card_margin_h"
+                android:layout_marginTop="@dimen/settings_card_margin_v"
+                android:layout_marginBottom="@dimen/settings_card_margin_v"
+                app:cardBackgroundColor="@color/settings_card_bg"
+                app:cardCornerRadius="@dimen/settings_card_corner_radius"
+                app:cardElevation="@dimen/settings_card_elevation"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <RelativeLayout
+                        android:id="@+id/settings_terms_of_service_holder"
+                        style="@style/SettingsHolderTextViewOneLinerStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_terms_of_service"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/terms_of_service" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settings_privacy_policy_holder"
+                        style="@style/SettingsHolderTextViewOneLinerStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.tessera.commons.views.MyTextView
+                            android:id="@+id/settings_privacy_policy"
+                            style="@style/SettingsTextLabelStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/privacy_policy" />
 
                     </RelativeLayout>
 

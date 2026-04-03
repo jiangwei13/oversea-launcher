@@ -48,6 +48,7 @@ android {
         resValue("string", "app_name", project.property("APP_NAME").toString())
         resValue("string", "app_launcher_name", project.property("APP_LAUNCHER_NAME").toString())
         resValue("string", "brand_support_email", project.property("SUPPORT_EMAIL").toString())
+        resValue("string", "brand_terms_of_service_url", project.property("TERMS_OF_SERVICE_URL").toString())
         resValue("string", "brand_privacy_policy_url", project.property("PRIVACY_POLICY_URL").toString())
         resValue("string", "brand_developer_store_url", project.property("DEVELOPER_STORE_URL").toString())
         resValue("string", "brand_github_url", project.property("GITHUB_URL").toString())

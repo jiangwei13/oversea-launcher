@@ -50,6 +50,8 @@ class SettingsActivity : SimpleActivity() {
         setupShowHomeAppLabels()
         setupLanguage()
         setupManageHiddenIcons()
+        setupTermsOfService()
+        setupPrivacyPolicy()
     }
 
     private fun setupOptionsMenu() {
@@ -217,6 +219,26 @@ class SettingsActivity : SimpleActivity() {
     private fun setupManageHiddenIcons() {
         binding.settingsManageHiddenIconsHolder.setOnClickListener {
             startActivity(Intent(this, HiddenIconsActivity::class.java))
+        }
+    }
+
+    private fun setupTermsOfService() {
+        binding.settingsTermsOfServiceHolder.setOnClickListener {
+            Intent(this, WebViewActivity::class.java).apply {
+                putExtra(WebViewActivity.EXTRA_URL, getString(R.string.brand_terms_of_service_url))
+                putExtra(WebViewActivity.EXTRA_TITLE, getString(R.string.terms_of_service))
+                startActivity(this)
+            }
+        }
+    }
+
+    private fun setupPrivacyPolicy() {
+        binding.settingsPrivacyPolicyHolder.setOnClickListener {
+            Intent(this, WebViewActivity::class.java).apply {
+                putExtra(WebViewActivity.EXTRA_URL, getString(R.string.brand_privacy_policy_url))
+                putExtra(WebViewActivity.EXTRA_TITLE, getString(R.string.privacy_policy))
+                startActivity(this)
+            }
         }
     }
 
