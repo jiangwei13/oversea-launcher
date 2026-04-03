@@ -17,7 +17,7 @@
         android:scaleType="centerInside"
         tools:src="@mipmap/ic_launcher" />
 
-    <com.tessera.commons.views.MyTextView
+    <xxv.uiqm.pne.vvcwr.rrs.MyTextView
         android:id="@+id/widget_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -30,7 +30,7 @@
         android:textSize="@dimen/smaller_text_size"
         tools:text="Calendar" />
 
-    <com.tessera.commons.views.MyTextView
+    <xxv.uiqm.pne.vvcwr.rrs.MyTextView
         android:id="@+id/widget_size"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

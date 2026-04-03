@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.tessera.launcher.fragments.AllAppsFragment xmlns:android="http://schemas.android.com/apk/res/android"
+<xxv.ltpj.kusza.jlj.TMM xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/all_apps_holder"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <com.tessera.commons.views.MySearchMenu
+    <xxv.uiqm.pne.vvcwr.rrs.MySearchMenu
         android:id="@+id/search_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -18,19 +18,19 @@
         android:layout_below="@+id/search_bar"
         app:fastScrollEnabled="true">
 
-        <com.tessera.commons.views.MyRecyclerView
+        <xxv.uiqm.pne.vvcwr.rrs.MyRecyclerView
             android:id="@+id/all_apps_grid"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/smaller_margin"
             android:layout_marginEnd="@dimen/smaller_margin"
             android:clipToPadding="false"
-            app:layoutManager="com.tessera.commons.views.MyGridLayoutManager"
+            app:layoutManager="xxv.uiqm.pne.vvcwr.rrs.MyGridLayoutManager"
             app:spanCount="@integer/portrait_column_count" />
 
     </com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller>
 
-    <com.tessera.commons.views.MyTextView
+    <xxv.uiqm.pne.vvcwr.rrs.MyTextView
         android:id="@+id/no_results_placeholder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -46,4 +46,4 @@
         android:textStyle="italic"
         android:visibility="gone" />
 
-</com.tessera.launcher.fragments.AllAppsFragment>
+</xxv.ltpj.kusza.jlj.TMM>

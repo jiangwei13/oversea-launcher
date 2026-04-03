@@ -1,3 +1,6 @@
+import com.github.megatronking.stringfog.plugin.StringFogMode
+import xxv.mry.dkz.TOW
+
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jetbrains.kotlin.konan.properties.Properties
@@ -11,6 +14,17 @@ plugins {
 }
 
 apply(plugin = "top.niunaijun.blackobfuscator")
+apply(plugin = "kotlin-metadata-stripper")
+
+apply(plugin = "stringfog")
+
+the<com.github.megatronking.stringfog.plugin.StringFogExtension>().apply {
+    enable = true
+    debug = false
+    implementation = "com.stringfog.impl.CustomStringFogImpl"
+    kg = TOW()
+    mode = StringFogMode.base64
+}
 apply(plugin = "xml-class-guard")
 
 val keystorePropertiesFile: File = rootProject.file("keystore.properties")
@@ -131,7 +145,7 @@ android {
         )
     }
 
-    namespace = "com.tessera.launcher"
+    namespace = "xxv.egia.gjb"
 
     lint {
         checkReleaseBuilds = false
@@ -152,27 +166,76 @@ android {
 configure<com.xml.guard.entensions.GuardExtension> {
     mappingFile = file("xml-class-mapping.txt")
     packageChange = hashMapOf(
-        "com.tessera.launcher" to "com.tessera.launcher",
+        "com.tessera.launcher" to "xxv.egia.gjb",
     )
-    moveDir = hashMapOf()
+    moveDir = hashMapOf(
+        "com.tessera.launcher.adapters" to "xxv.ltpj.kusza",
+        "com.tessera.launcher.fragments" to "xxv.ltpj.kusza.jlj",
+        "com.tessera.launcher.dialogs" to "xxv.ziiwk.rumiv",
+        "com.tessera.launcher.databases" to "xxv.gbbt.pulg",
+        "com.tessera.launcher.activities" to "xxv.roiv.xzis",
+        "com.tessera.launcher.interfaces" to "xxv.gyhp.lncty",
+        "com.tessera.launcher.extensions" to "xxv.ltpj.kusza.jlj.hyu",
+        "com.tessera.launcher.helpers" to "xxv.mbe.cscub",
+        "com.tessera.launcher.views" to "xxv.ziiwk.rumiv.zhoi",
+        "com.tessera.launcher.models" to "xxv.dvg.nuld",
+    )
 }
 
 // BlackObfuscator DEX 控制流混淆配置
 the<top.niunaijun.blackobfuscator.BlackObfuscatorExtension>().apply {
-    // 仅 release 构建时启用
     setEnabled(gradle.startParameter.taskNames.any { it.lowercase().contains("release") })
-    setDepth(1)
-    // xmlClassGuard 产出的映射，供本地插件回填原始/变更后的包名前缀
+    setDepth(3)
     setMappingFile(file("xml-class-mapping.txt"))
-    // Kotlin object/companion 的静态初始化对 verifier 很敏感，dex 级变换默认跳过这些结构
     setSkipStaticInitializer(true)
     setSkipKotlinSynthetic(true)
     setSkipKotlinSingletonLikeClasses(true)
-    setSkipInnerClasses(true)
+    setSkipInnerClasses(false)
     setSkipAndroidComponents(false)
-    setSkipCallbackLikeClasses(true)
-    // 需要混淆的包前缀，最终是否进入 dex 控制流混淆还会经过 Kotlin 安全过滤
-    setObfClass("")
+    setSkipCallbackLikeClasses(false)
+    setObfClass("xxv")
+    setBlackClass(listOf(
+        "top.niunaijun.black",
+        "androidx",
+        "com.google",
+        "com.facebook",
+        "com.applovin",
+        "com.unity3d",
+        "com.ironsource",
+        "com.chartboost",
+        "com.mbridge",
+        "com.pangle",
+        "com.tradplusad",
+        "com.bigossp",
+        "com.vungle",
+        "com.inmobi",
+        "com.huawei",
+        "com.hihonor",
+        "com.adjust",
+        "com.appsflyer",
+        "com.tencent",
+        "com.squareup",
+        "com.jakewharton",
+        "com.github",
+        "com.fyber",
+        "com.smartdigimkttech",
+        "com.thinkup",
+        "com.mi",
+        "com.miui",
+        "com.android",
+        "org.greenrobot",
+        "org.jetbrains",
+        "io.reactivex",
+        "io.github",
+        "kotlin",
+        "kotlinx.coroutines",
+        "com.stringfog",
+    ))
+}
+
+the<tools.metadatastripper.MetadataStripExtension>().apply {
+    setEnabled(gradle.startParameter.taskNames.any { it.lowercase().contains("release") })
+    setObfPrefix("xxv")
 }
 
 detekt {
@@ -183,6 +246,8 @@ detekt {
 }
 
 dependencies {
+    implementation("com.github.megatronking.stringfog:xor:5.0.0")
+    implementation("com.github.megatronking.stringfog:interface:5.0.0")
     implementation(libs.fossify.commons)
 
     implementation(libs.bundles.room)

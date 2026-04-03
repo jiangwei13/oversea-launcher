@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.tessera.launcher.fragments.WidgetsFragment xmlns:android="http://schemas.android.com/apk/res/android"
+<xxv.ltpj.kusza.jlj.TMI xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/widgets_holder"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <com.tessera.commons.views.MySearchMenu
+    <xxv.uiqm.pne.vvcwr.rrs.MySearchMenu
         android:id="@+id/search_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -18,12 +18,12 @@
         android:layout_below="@id/search_bar"
         app:fastScrollEnabled="false">
 
-        <com.tessera.commons.views.MyRecyclerView
+        <xxv.uiqm.pne.vvcwr.rrs.MyRecyclerView
             android:id="@+id/widgets_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            app:layoutManager="com.tessera.commons.views.MyLinearLayoutManager" />
+            app:layoutManager="xxv.uiqm.pne.vvcwr.rrs.MyLinearLayoutManager" />
 
     </com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller>
-</com.tessera.launcher.fragments.WidgetsFragment>
+</xxv.ltpj.kusza.jlj.TMI>

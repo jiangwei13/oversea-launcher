@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/settings_page_bg">
 
-    <com.tessera.commons.views.MyAppBarLayout
+    <xxv.uiqm.pne.vvcwr.rrs.MyAppBarLayout
         android:id="@+id/manage_hidden_icons_appbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -19,7 +19,7 @@
             app:title="@string/hidden_icons"
             app:titleTextAppearance="@style/AppTheme.ActionBar.TitleTextStyle" />
 
-    </com.tessera.commons.views.MyAppBarLayout>
+    </xxv.uiqm.pne.vvcwr.rrs.MyAppBarLayout>
 
     <RelativeLayout
         android:id="@+id/manage_hidden_icons_wrapper"
@@ -27,15 +27,15 @@
         android:layout_height="wrap_content"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <com.tessera.commons.views.MyRecyclerView
+        <xxv.uiqm.pne.vvcwr.rrs.MyRecyclerView
             android:id="@+id/manage_hidden_icons_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:scrollbars="vertical"
-            app:layoutManager="com.tessera.commons.views.MyGridLayoutManager" />
+            app:layoutManager="xxv.uiqm.pne.vvcwr.rrs.MyGridLayoutManager" />
 
-        <com.tessera.commons.views.MyTextView
+        <xxv.uiqm.pne.vvcwr.rrs.MyTextView
             android:id="@+id/manage_hidden_icons_placeholder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

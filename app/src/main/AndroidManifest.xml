@@ -24,7 +24,7 @@
         android:required="false" />
 
     <application
-        android:name=".OloidApp"
+        android:name="xxv.egia.gjb.TMH"
         android:allowBackup="true"
         android:appCategory="productivity"
         android:icon="@mipmap/ic_launcher"
@@ -34,12 +34,12 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:name=".activities.SplashActivity"
+            android:name="xxv.roiv.xzis.TMN"
             android:exported="false"
             android:theme="@style/LauncherTheme" />
 
         <activity
-            android:name=".activities.MainActivity"
+            android:name="xxv.roiv.xzis.TMO"
             android:clearTaskOnLaunch="true"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:excludeFromRecents="true"
@@ -60,11 +60,11 @@
         </activity>
 
         <activity
-            android:name=".activities.SettingsActivity"
+            android:name="xxv.roiv.xzis.TMP"
             android:configChanges="orientation"
             android:exported="true"
             android:label="@string/settings"
-            android:parentActivityName=".activities.MainActivity">
+            android:parentActivityName="xxv.roiv.xzis.TMO">
 
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
@@ -73,30 +73,30 @@
         </activity>
 
         <activity
-            android:name=".activities.OloidAboutActivity"
+            android:name="xxv.roiv.xzis.TMQ"
             android:exported="false"
             android:label="@string/about"
-            android:parentActivityName=".activities.SettingsActivity" />
+            android:parentActivityName="xxv.roiv.xzis.TMP" />
 
         <activity
-            android:name=".activities.OloidCustomizationActivity"
+            android:name="xxv.roiv.xzis.TMR"
             android:exported="false"
             android:label="@string/customize_colors"
-            android:parentActivityName=".activities.SettingsActivity" />
+            android:parentActivityName="xxv.roiv.xzis.TMP" />
 
         <activity
-            android:name=".activities.HiddenIconsActivity"
+            android:name="xxv.roiv.xzis.TMS"
             android:exported="false"
             android:label="@string/hidden_icons"
-            android:parentActivityName=".activities.SettingsActivity" />
+            android:parentActivityName="xxv.roiv.xzis.TMP" />
 
         <activity
-            android:name=".activities.WebViewActivity"
+            android:name="xxv.roiv.xzis.TMT"
             android:exported="false"
-            android:parentActivityName=".activities.SettingsActivity" />
+            android:parentActivityName="xxv.roiv.xzis.TMP" />
 
         <activity-alias
-            android:name=".activities.SplashActivity.Eta"
+            android:name="xxv.roiv.xzis.TMN.Eta"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -104,7 +104,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -114,7 +114,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Ksi"
+            android:name="xxv.roiv.xzis.TMN.Ksi"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -122,7 +122,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -132,7 +132,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Rho"
+            android:name="xxv.roiv.xzis.TMN.Rho"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -140,7 +140,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -150,7 +150,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Sigma"
+            android:name="xxv.roiv.xzis.TMN.Sigma"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -158,7 +158,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -168,7 +168,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Zeta"
+            android:name="xxv.roiv.xzis.TMN.Zeta"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -176,7 +176,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -186,7 +186,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Iota"
+            android:name="xxv.roiv.xzis.TMN.Iota"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -194,7 +194,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -204,7 +204,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Theta"
+            android:name="xxv.roiv.xzis.TMN.Theta"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -212,7 +212,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -222,7 +222,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Psi"
+            android:name="xxv.roiv.xzis.TMN.Psi"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -230,7 +230,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -240,7 +240,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Phi"
+            android:name="xxv.roiv.xzis.TMN.Phi"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -248,7 +248,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -258,7 +258,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Delta"
+            android:name="xxv.roiv.xzis.TMN.Delta"
             android:clearTaskOnLaunch="true"
             android:enabled="true"
             android:excludeFromRecents="true"
@@ -266,7 +266,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -276,7 +276,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Lambda"
+            android:name="xxv.roiv.xzis.TMN.Lambda"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -284,7 +284,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -294,7 +294,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Gamma"
+            android:name="xxv.roiv.xzis.TMN.Gamma"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -302,7 +302,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -312,7 +312,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Alpha"
+            android:name="xxv.roiv.xzis.TMN.Alpha"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -320,7 +320,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -330,7 +330,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Beta"
+            android:name="xxv.roiv.xzis.TMN.Beta"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -338,7 +338,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -348,7 +348,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Omega"
+            android:name="xxv.roiv.xzis.TMN.Omega"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -356,7 +356,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -366,7 +366,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Kappa"
+            android:name="xxv.roiv.xzis.TMN.Kappa"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -374,7 +374,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -384,7 +384,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Mu"
+            android:name="xxv.roiv.xzis.TMN.Mu"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -392,7 +392,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -402,7 +402,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Nu"
+            android:name="xxv.roiv.xzis.TMN.Nu"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -410,7 +410,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -420,7 +420,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Pi"
+            android:name="xxv.roiv.xzis.TMN.Pi"
             android:clearTaskOnLaunch="true"
             android:enabled="false"
             android:excludeFromRecents="true"
@@ -428,7 +428,7 @@
             android:icon="@mipmap/ic_launcher"
             android:launchMode="singleTask"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="xxv.roiv.xzis.TMN">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
