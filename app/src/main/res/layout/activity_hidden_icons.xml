@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/manage_hidden_icons_coordinator"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/settings_page_bg">
 
     <com.tessera.commons.views.MyAppBarLayout
         android:id="@+id/manage_hidden_icons_appbar"
@@ -43,6 +44,7 @@
             android:paddingTop="@dimen/activity_margin"
             android:paddingRight="@dimen/big_margin"
             android:text="@string/hidden_icons_placeholder"
+            android:textColor="@color/settings_section_title"
             android:visibility="gone" />
 
     </RelativeLayout>

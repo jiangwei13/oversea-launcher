@@ -16,6 +16,7 @@ import com.tessera.commons.interfaces.RefreshRecyclerViewListener
 import com.tessera.commons.views.MyRecyclerView
 import com.tessera.launcher.R
 import com.tessera.launcher.databinding.ItemHiddenIconBinding
+import androidx.core.content.ContextCompat
 import com.tessera.launcher.extensions.hiddenIconsDB
 import com.tessera.launcher.models.HiddenIcon
 
@@ -106,7 +107,7 @@ class HiddenIconsAdapter(
         ItemHiddenIconBinding.bind(view).apply {
             hiddenIconHolder.isSelected = selectedKeys.contains(icon.hashCode())
             hiddenIconLabel.text = icon.title
-            hiddenIconLabel.setTextColor(textColor)
+            hiddenIconLabel.setTextColor(ContextCompat.getColor(activity, R.color.settings_section_title))
             hiddenIcon.setPadding(iconPadding, iconPadding, iconPadding, 0)
 
             val factory = DrawableCrossFadeFactory.Builder(150).setCrossFadeEnabled(true).build()
