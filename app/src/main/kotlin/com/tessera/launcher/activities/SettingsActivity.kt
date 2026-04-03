@@ -1,8 +1,6 @@
 package com.tessera.launcher.activities
 
 import android.annotation.SuppressLint
-import android.app.admin.DevicePolicyManager
-import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -20,7 +18,6 @@ import com.tessera.launcher.helpers.MAX_COLUMN_COUNT
 import com.tessera.launcher.helpers.MAX_ROW_COUNT
 import com.tessera.launcher.helpers.MIN_COLUMN_COUNT
 import com.tessera.launcher.helpers.MIN_ROW_COUNT
-import com.tessera.launcher.receivers.LockDeviceAdminReceiver
 import java.util.Locale
 import kotlin.system.exitProcess
 
@@ -43,7 +40,6 @@ class SettingsActivity : SimpleActivity() {
         refreshMenuItems()
 
         setupUseEnglish()
-        setupDoubleTapToLock()
         setupCloseAppDrawerOnOtherAppOpen()
         setupOpenKeyboardOnAppDrawer()
         setupDrawerColumnCount()
@@ -75,36 +71,6 @@ class SettingsActivity : SimpleActivity() {
         ) { checked ->
             config.useEnglish = checked
             exitProcess(0)
-        }
-    }
-
-    private fun setupDoubleTapToLock() {
-        val devicePolicyManager = getSystemService(DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        val isActive = devicePolicyManager.isAdminActive(
-            ComponentName(this, LockDeviceAdminReceiver::class.java)
-        )
-
-        setupToggle(
-            switchView = binding.settingsDoubleTapToLockSwitch,
-            holderView = binding.settingsDoubleTapToLockHolder,
-            initialState = isActive
-        ) { checked ->
-            if (!checked) {
-                devicePolicyManager.removeActiveAdmin(
-                    ComponentName(this, LockDeviceAdminReceiver::class.java)
-                )
-            } else {
-                val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
-                intent.putExtra(
-                    DevicePolicyManager.EXTRA_DEVICE_ADMIN,
-                    ComponentName(this, LockDeviceAdminReceiver::class.java)
-                )
-                intent.putExtra(
-                    DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                    getString(R.string.lock_device_admin_hint)
-                )
-                startActivity(intent)
-            }
         }
     }
 

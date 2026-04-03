@@ -14,7 +14,4 @@
     <string name="auto_show_keyboard_in_app_drawer">Automatiškai rodyti klaviatūrą sąraše</string>
     <string name="home_screen_settings">Pradžios ekranas</string>
     <string name="widget_too_big">Valdiklis per didelis dabartiniam pradžios ekrano dydžiui.</string>
-    <string name="double_tap_to_lock">Dukart paliesti norint užrakinti ekraną</string>
-    <string name="lock_device_admin_hint">Kad įjungtumėte dvigubo palietimo ekrano užrakinimo funkciją, turite suteikti administratoriaus leidimą. Atkreipkite dėmesį, kad programos negalima išdiegtas, kol šis leidimas bus pašalintas.</string>
-    <string name="lock_device_admin_warning">Išjungus administratoriaus leidimą, bus išjungta dvigubo palietimo ekrano užrakinimo funkcija.</string>
 </resources>

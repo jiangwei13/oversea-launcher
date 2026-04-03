@@ -124,31 +124,6 @@
 
                     </RelativeLayout>
 
-                    <RelativeLayout
-                        android:id="@+id/settings_double_tap_to_lock_holder"
-                        style="@style/SettingsHolderSwitchStyle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                        <com.tessera.commons.views.MyTextView
-                            android:id="@+id/settings_double_tap_to_lock_label"
-                            style="@style/SettingsTextLabelStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_centerVertical="true"
-                            android:text="@string/double_tap_to_lock" />
-
-                        <ImageView
-                            android:id="@+id/settings_double_tap_to_lock_switch"
-                            android:layout_width="@dimen/settings_switch_width"
-                            android:layout_height="@dimen/settings_switch_height"
-                            android:layout_alignParentEnd="true"
-                            android:layout_centerVertical="true"
-                            android:src="@drawable/switch_off"
-                            tools:ignore="ContentDescription" />
-
-                    </RelativeLayout>
-
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>

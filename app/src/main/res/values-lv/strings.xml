@@ -14,7 +14,4 @@
     <string name="auto_show_keyboard_in_app_drawer">Atvilktnē automātiski parādīt tastatūru</string>
     <string name="home_screen_settings">Sākuma ekrāns</string>
     <string name="widget_too_big">Logrīks ir par lielu pašreizējam sākuma ekrāna izmēram</string>
-    <string name="double_tap_to_lock">Aizslēgt ekrānu ar divkāršu piesitienu</string>
-    <string name="lock_device_admin_hint">Lai iespējotu ekrāna aizslēgšanu ar divkāršu piesitienu, ir nepieciešams piešķirt pārvaldītāja atļauju. Jāņem vērā, ka lietotni nevar noņemt, kamēr šī atļauja nav noņemta.</string>
-    <string name="lock_device_admin_warning">Pārvaldītāja atļaujas deaktivēšana atspējos ekrāna aizslēgšanu ar divkāršu piesitienu.</string>
 </resources>

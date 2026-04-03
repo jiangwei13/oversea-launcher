@@ -14,7 +14,4 @@
     <string name="home_screen_settings">Domovská obrazovka</string>
     <string name="widget_too_big">Widget je príliš veľký pre súčasnú domácu obrazovku</string>
     <string name="auto_show_keyboard_in_app_drawer">Automaticky zobraziť klávesnicu v ponuke aplikácií</string>
-    <string name="double_tap_to_lock">Dvojitým ťuknutím uzamknúť obrazovku</string>
-    <string name="lock_device_admin_hint">Pre umoženie zámku obrazovky dvojitým ťuknutím je nutné aktivovať povolenie pre aplikáciu na správu zariadenia. Pre odinštalovanie aplikácie musí byť toto povolenie zrušené.</string>
-    <string name="lock_device_admin_warning">Deaktiváciou povolenia aplikácie na správu zariadenia sa funkcia dvojitého ťuknutia na uzamknutie obrazovky vypne.</string>
 </resources>

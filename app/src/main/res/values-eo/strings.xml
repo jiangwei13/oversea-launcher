@@ -12,9 +12,6 @@
     <string name="add_hidden_icons">Aldoni kaŝitajn bildetojn</string>
     <string name="manage_hidden_icons">Administri kaŝitajn bildetojn</string>
     <string name="hidden_icons_placeholder">Ne eblas malinstali kelkajn aplikaĵojn pro sistemaj limigoj, sed almenaŭ eblas kaŝi iliajn bildetojn por eviti vidi ilin.</string>
-    <string name="double_tap_to_lock">Duoble frapetu por ŝlosi la ekranon</string>
-    <string name="lock_device_admin_hint">Por aktivigi la funkcion de ŝlosado de ekrano per duobla frapeto, endas koncedi administrajn permesojn. Notu, ke ne eblas malinstali la aplikaĵon antaŭ senvalidigi tiujn permesojn.</string>
-    <string name="lock_device_admin_warning">Malŝalto de administraj permesoj malŝaltos la funkcion de ŝlosado de ekrano per duobla frapeto.</string>
     <string name="app_info">Aplikaĵaj informoj</string>
     <string name="auto_show_keyboard_in_app_drawer">Aŭtomate montri klavaron en la aplikaĵa tirkesto</string>
 </resources>

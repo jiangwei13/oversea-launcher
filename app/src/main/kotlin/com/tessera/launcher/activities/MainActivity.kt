@@ -4,7 +4,6 @@ import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
 import android.app.WallpaperManager
 import android.app.WallpaperManager.OnColorsChangedListener
-import android.app.admin.DevicePolicyManager
 import android.app.role.RoleManager
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetManager
@@ -93,7 +92,6 @@ import com.tessera.launcher.interfaces.ItemMenuListener
 import com.tessera.launcher.models.AppLauncher
 import com.tessera.launcher.models.HiddenIcon
 import com.tessera.launcher.models.HomeScreenGridItem
-import com.tessera.launcher.receivers.LockDeviceAdminReceiver
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -713,23 +711,6 @@ class MainActivity : SimpleActivity(), FlingListener {
         }
     }
 
-    fun homeScreenDoubleTapped(eventX: Float, eventY: Float) {
-        val (x, y) = binding.homeScreenGrid.root.intoViewSpaceCoords(eventX, eventY)
-        val clickedGridItem = binding.homeScreenGrid.root.isClickingGridItem(x.toInt(), y.toInt())
-        if (clickedGridItem != null) {
-            return
-        }
-
-        val devicePolicyManager =
-            getSystemService(DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        val isLockDeviceAdminActive = devicePolicyManager.isAdminActive(
-            ComponentName(this, LockDeviceAdminReceiver::class.java)
-        )
-        if (isLockDeviceAdminActive) {
-            devicePolicyManager.lockNow()
-        }
-    }
-
     fun closeAppDrawer(delayed: Boolean = false) {
         if (isAllAppsFragmentExpanded()) {
             val close = {
@@ -983,7 +964,6 @@ class MainActivity : SimpleActivity(), FlingListener {
         }
 
         override fun onDoubleTap(event: MotionEvent): Boolean {
-            (flingListener as MainActivity).homeScreenDoubleTapped(event.x, event.y)
             return super.onDoubleTap(event)
         }
 
