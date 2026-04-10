@@ -10,6 +10,8 @@ plugins {
     alias(libs.plugins.detekt)
 }
 
+apply(plugin = "com.google.gms.google-services")
+apply(plugin = "com.google.firebase.crashlytics")
 apply(plugin = "top.niunaijun.blackobfuscator")
 apply(plugin = "xml-class-guard")
 
@@ -84,7 +86,6 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
             resValue("string", "app_launcher_name", project.property("APP_LAUNCHER_NAME").toString() + "_debug")
         }
         release {
@@ -184,6 +185,7 @@ detekt {
 
 dependencies {
     implementation(libs.fossify.commons)
+    implementation(project(":oversea_base_module"))
 
     implementation(libs.bundles.room)
     ksp(libs.androidx.room.compiler)

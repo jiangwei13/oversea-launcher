@@ -1,0 +1,59 @@
+{
+  "ad_key": [
+    {
+      "enable": true,
+      "scene_key": "in_splash",
+      "ad_list_beans": [
+        {
+          "key": "one_splash",
+          "type": "splash",
+          "gm_id": "",
+          "enable": true,
+          "placement_id": ""
+        }
+      ]
+    },
+    {
+      "enable": true,
+      "scene_key": "in_tab",
+      "ad_list_beans": [
+        {
+          "key": "one_inter",
+          "type": "inter",
+          "gm_id": "",
+          "enable": true,
+          "placement_id": "2103AC9966218048719813E32F012412"
+        }
+      ]
+    }
+  ],
+  "config": {
+    "ka": true,
+    "kp": true,
+    "dialog": true,
+    "timerCount": [
+      5,
+      8,
+      10,
+      20,
+      100
+    ],
+    "timerMinute": [
+      2,
+      3,
+      5,
+      8,
+      30
+    ],
+    "hour_turn_time": 1,
+    "ipu_arpu_ecpm": {
+      "ipu": 10,
+      "arpu": 0,
+      "ecpm": 5
+    },
+    "tab_switch": {
+      "enable": true,
+      "interval_time": 120
+    }
+  }
+}

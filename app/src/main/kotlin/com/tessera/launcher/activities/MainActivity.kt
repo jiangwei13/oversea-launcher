@@ -1,5 +1,6 @@
 package com.tessera.launcher.activities
 
+import android.app.Activity
 import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
 import android.app.WallpaperManager
@@ -23,6 +24,7 @@ import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.provider.Settings
 import android.provider.Telephony
 import android.telecom.TelecomManager
@@ -74,7 +76,11 @@ import com.tessera.launcher.extensions.launchersDB
 import com.tessera.launcher.extensions.roleManager
 import com.tessera.launcher.extensions.supportsDarkText
 import com.tessera.launcher.extensions.uninstallApp
+import com.p.b.master.scope.AdParams
+import com.p.b.master.view.AutoConfigAdViewScope
+import com.p.b.master.view.ScopeFinishListener
 import com.tessera.launcher.fragments.MyFragment
+import java.lang.ref.WeakReference
 import com.tessera.launcher.helpers.ITEM_TYPE_FOLDER
 import com.tessera.launcher.helpers.ITEM_TYPE_ICON
 import com.tessera.launcher.helpers.ITEM_TYPE_SHORTCUT
@@ -894,9 +900,27 @@ class MainActivity : SimpleActivity(), FlingListener {
     }
 
     private fun launchSettings() {
+        loadInterAd("in_tab")
         startActivity(
             Intent(this@MainActivity, SettingsActivity::class.java)
         )
+    }
+
+    private fun loadInterAd(scene: String) {
+        val autoConfigAdViewScope = AutoConfigAdViewScope()
+        val weakReferenceActivity = WeakReference<Activity>(this)
+        val adParams = AdParams("", "", null, weakReferenceActivity, "", scene, "")
+        autoConfigAdViewScope.show(adParams, object : ScopeFinishListener {
+            override fun showLoading() {}
+            override fun hideLoading() {}
+            override fun onComplete() {
+                Log.d("MainActivity>>", "插屏广告完成 onComplete")
+            }
+            override fun toNextAndFinish() {
+                Log.d("MainActivity>>", "插屏广告完成 toNextAndFinish")
+            }
+        })
+        this.lifecycle.addObserver(autoConfigAdViewScope)
     }
 
     private fun launchSetAsDefaultIntent() {
